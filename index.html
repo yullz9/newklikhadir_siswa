@@ -395,7 +395,7 @@
                                     </div>
                                     <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 space-y-2">
                                         <h4 class="text-xs font-bold text-slate-800 flex items-center"><i class="fa-solid fa-file-import mr-1.5 text-emerald-600"></i> Import / Restore Data Cadangan</h4>
-                                        <p class="text-[11px] text-slate-600 leading-relaxed">Pilih berkas file cadangan (.JSON) untuk mengembalikan isi data seperti semula.</p>
+                                        <p class="text-[11px] text-slate-600 leading-relaxed">Pilih berkas file cadangan (.JSON), klik Restore, lalu pilih: <strong>Timpa Semua</strong> (data diganti persis seperti file) atau <strong>Gabungkan</strong> (hanya menambahkan data yang belum ada).</p>
                                         <div class="flex items-center gap-2">
                                             <input type="file" id="input-import-backup" accept=".json" class="block w-full text-xs text-slate-500 file:mr-3 file:py-2 file:px-3 file:rounded-xl file:border-0 file:text-xs file:font-bold file:bg-slate-800 file:text-white hover:file:bg-black cursor-pointer">
                                             <button onclick="importBackupData()" class="px-4 py-2 bg-emerald-600 hover:bg-emerald-700 text-white font-bold rounded-xl text-xs shrink-0 flex items-center shadow-sm transition-all"><i class="fa-solid fa-upload mr-1.5"></i> Restore</button>
@@ -495,6 +495,20 @@
     <!-- MODAL 6: Rincian Sesi Belum Diisi -->
     <div id="modal-unfilled" class="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 backdrop-blur-sm hidden p-4" onclick="if(event.target===this) closeModal('modal-unfilled')"><div class="bg-white rounded-2xl p-6 max-w-md w-full shadow-2xl space-y-4 max-h-[85vh] flex flex-col"><div class="flex justify-between items-start pb-3 border-b border-slate-100 shrink-0"><div><h3 class="text-sm font-extrabold text-slate-800">Sesi Belum Diisi</h3><p id="modal-unfilled-subtitle" class="text-xs text-slate-500 mt-0.5"></p></div><button onclick="closeModal('modal-unfilled')" class="text-slate-400 hover:text-slate-600"><i class="fa-solid fa-xmark"></i></button></div><p class="text-[11px] text-slate-500 shrink-0">Pilih sesi untuk langsung membuka lembar presensinya.</p><div id="modal-unfilled-list" class="space-y-2 overflow-y-auto custom-scrollbar pr-1"></div><button onclick="closeModal('modal-unfilled')" class="w-full py-2.5 bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold rounded-xl text-xs shrink-0">Tutup</button></div></div>
 
+    <!-- MODAL 7: Pilih Mode Restore -->
+    <div id="modal-restore-mode" class="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 backdrop-blur-sm hidden p-4"><div class="bg-white rounded-2xl p-6 max-w-md w-full shadow-2xl space-y-4">
+        <div class="flex justify-between items-start pb-3 border-b border-slate-100"><div><h3 class="text-sm font-extrabold text-slate-800">Pilih Cara Restore</h3><p id="restore-file-info" class="text-[11px] text-slate-500 mt-0.5"></p></div><button onclick="closeModal('modal-restore-mode')" class="text-slate-400 hover:text-slate-600"><i class="fa-solid fa-xmark"></i></button></div>
+        <button type="button" onclick="window.chooseRestoreMode('merge')" class="w-full text-left p-4 rounded-xl border-2 border-emerald-200 bg-emerald-50/60 hover:bg-emerald-100 transition-colors flex gap-3">
+            <div class="w-9 h-9 rounded-xl bg-emerald-600 text-white flex items-center justify-center shrink-0"><i class="fa-solid fa-code-merge"></i></div>
+            <div><p class="text-xs font-extrabold text-emerald-900">Gabungkan <span class="ml-1 px-1.5 py-0.5 rounded bg-emerald-600 text-white text-[9px]">AMAN</span></p><p class="text-[11px] text-emerald-800 leading-relaxed mt-0.5">Hanya menambahkan data dari file yang belum ada. Data yang sudah ada tidak diubah atau dihapus. Siswa dicocokkan berdasarkan NISN; presensi berdasarkan kelas &amp; tanggal.</p></div>
+        </button>
+        <button type="button" onclick="window.chooseRestoreMode('replace')" class="w-full text-left p-4 rounded-xl border-2 border-rose-200 bg-rose-50/60 hover:bg-rose-100 transition-colors flex gap-3">
+            <div class="w-9 h-9 rounded-xl bg-rose-600 text-white flex items-center justify-center shrink-0"><i class="fa-solid fa-arrows-rotate"></i></div>
+            <div><p class="text-xs font-extrabold text-rose-900">Timpa Semua</p><p class="text-[11px] text-rose-800 leading-relaxed mt-0.5">Seluruh data saat ini dihapus, lalu diganti persis dengan isi file (termasuk pengaturan kop &amp; JP). Data yang tidak ada di file akan hilang.</p></div>
+        </button>
+        <button type="button" onclick="closeModal('modal-restore-mode')" class="w-full py-2.5 bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold rounded-xl text-xs">Batal</button>
+    </div></div>
+
     <!-- MODAL 5: Add Calendar Event -->
     <div id="modal-add-calendar" class="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 backdrop-blur-sm hidden p-4"><div class="bg-white rounded-2xl p-6 max-w-md w-full shadow-2xl space-y-4"><div class="flex justify-between items-center pb-3 border-b border-slate-100"><h3 class="text-sm font-extrabold text-slate-800">Tambah Tanggal Libur</h3><button onclick="closeModal('modal-add-calendar')" class="text-slate-400 hover:text-slate-600"><i class="fa-solid fa-xmark"></i></button></div><form onsubmit="submitAddCalendar(event)" class="space-y-3"><div><label class="block text-xs font-bold text-slate-700 mb-1">Tanggal</label><input type="date" id="add-calendar-date" required class="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-blue-500"></div><div><label class="block text-xs font-bold text-slate-700 mb-1">Keterangan Libur / Acara</label><input type="text" id="add-calendar-ket" placeholder="Contoh: HUT Kemerdekaan RI" required class="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-blue-500"></div><div class="flex gap-2 pt-2 justify-end"><button type="button" onclick="closeModal('modal-add-calendar')" class="px-4 py-2 bg-slate-100 text-slate-600 font-bold rounded-xl text-xs">Batal</button><button type="submit" class="px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white font-bold rounded-xl text-xs shadow-md">Simpan Libur</button></div></form></div></div>
 
@@ -506,7 +520,7 @@
 
         // PASTE KONFIGURASI FIREBASE ANDA DI SINI
         window.firebaseConfig = {
-   apiKey: "AIzaSyD3DVcdmzEr0Hm6AeeZjktReu2danrlk9Q",
+  apiKey: "AIzaSyD3DVcdmzEr0Hm6AeeZjktReu2danrlk9Q",
   authDomain: "newklikhadirsiswa.firebaseapp.com",
   projectId: "newklikhadirsiswa",
   storageBucket: "newklikhadirsiswa.firebasestorage.app",
@@ -2260,49 +2274,159 @@
             return out;
         };
 
-        window.importBackupData = async function() {
+        // Langkah 1: baca & validasi file, lalu tampilkan pilihan mode restore
+        window.importBackupData = function() {
             const fileInput = document.getElementById('input-import-backup');
             if (!fileInput || !fileInput.files || fileInput.files.length === 0) { alert('Pilih file backup (.json) terlebih dahulu!'); return; }
+            const file = fileInput.files[0];
+            const reader = new FileReader();
+            reader.onerror = function() { alert('Gagal membaca file backup.'); };
+            reader.onload = function(e) {
+                let imported;
+                try {
+                    imported = window.normalizeBackup(JSON.parse(e.target.result));
+                } catch (err) {
+                    alert('Gagal merestore: ' + err.message);
+                    return;
+                }
+                window._pendingRestore = imported;
+                document.getElementById('restore-file-info').textContent =
+                    `${file.name} · ${imported.students.length} siswa · ${imported.attendanceDays.length} dokumen presensi harian · ${imported.calendarEvents.length} hari libur`;
+                document.getElementById('modal-restore-mode').classList.remove('hidden');
+            };
+            reader.readAsText(file);
+        };
 
-            window.showConfirmModal("Konfirmasi Restore", "SELURUH data saat ini (siswa, presensi, kalender, pengaturan) akan DIHAPUS dan diganti dengan isi file backup. Yakin?", () => {
-                const file = fileInput.files[0];
-                const reader = new FileReader();
-                reader.onerror = function() { alert('Gagal membaca file backup.'); };
-                reader.onload = async function(e) {
-                    if (window.isSavingData) return;
-                    window.isSavingData = true;
-                    try {
-                        const imported = window.normalizeBackup(JSON.parse(e.target.result));
-                        window.showLoader('Merestore Data... (Mohon jangan tutup)');
-                        if (window.attApi.isRemote()) {
-                            // Hapus data lama agar isi server benar-benar sama dengan file backup
-                            for (const col of ['students', 'calendarEvents']) await window.clearCollection(col);
-                            await window.attApi.clearAll();
-                            await window.db.collection('settings').doc('master_config').set(imported.settings);
-                            await window.db.collection('jpConfig').doc('master_jp').set(imported.jpConfig);
-                            const ops = [];
-                            imported.students.forEach(s => ops.push(b => b.set(window.db.collection('students').doc(s.studentId), s)));
-                            imported.calendarEvents.forEach(c => ops.push(b => b.set(window.db.collection('calendarEvents').doc(c.eventId), c)));
-                            await window.commitInChunks(ops);
-                            await window.attApi.saveMany(imported.attendanceDays);
-                        }
-                        const dayCount = imported.attendanceDays.length;
-                        if (window.attApi.isRemote()) imported.attendanceDays = []; // presensi dibaca dari server sesuai kebutuhan
-                        window.dbStore = imported;
-                        window.attApi.invalidate();
-                        window.hasLegacyAttendance = false;
-                        fileInput.value = '';
-                        window.populateClassPickers();
-                        window.hideLoader();
-                        window.showSuccessModal("Restore Berhasil", `Data berhasil dipulihkan: ${imported.students.length} siswa, ${dayCount} dokumen presensi harian.`);
-                        window.loadPrintSettingsForm();
-                    } catch(err) {
-                        window.hideLoader();
-                        alert("Gagal merestore: " + err.message);
-                    } finally { window.isSavingData = false; }
-                };
-                reader.readAsText(file);
+        // Langkah 2: jalankan sesuai mode yang dipilih ('replace' | 'merge')
+        window.chooseRestoreMode = function(mode) {
+            window.closeModal('modal-restore-mode');
+            const imported = window._pendingRestore;
+            if (!imported) return;
+            const msg = mode === 'merge'
+                ? 'Data dari file akan DITAMBAHKAN ke data yang sudah ada. Data yang sudah ada TIDAK diubah atau dihapus. Lanjutkan?'
+                : 'SELURUH data saat ini (siswa, presensi, kalender, pengaturan) akan DIHAPUS dan diganti dengan isi file backup. Disarankan Download Backup data sekarang terlebih dahulu. Yakin?';
+            window.showConfirmModal(mode === 'merge' ? 'Konfirmasi Gabungkan Data' : 'Konfirmasi Timpa Semua Data', msg, async () => {
+                if (window.isSavingData) return;
+                window.isSavingData = true;
+                try {
+                    const resultMsg = mode === 'merge'
+                        ? await window.mergeBackupData(imported)
+                        : await window.replaceWithBackupData(imported);
+                    window._pendingRestore = null;
+                    const fileInput = document.getElementById('input-import-backup');
+                    if (fileInput) fileInput.value = '';
+                    window.populateClassPickers();
+                    window.attApi.invalidate();
+                    window.hideLoader();
+                    window.showSuccessModal(mode === 'merge' ? 'Penggabungan Berhasil' : 'Restore Berhasil', resultMsg);
+                    window.loadPrintSettingsForm();
+                } catch (err) {
+                    window.hideLoader();
+                    alert('Gagal merestore: ' + err.message + (mode === 'merge' ? '\nSebagian data mungkin sudah tertambah; proses gabungkan aman untuk diulang.' : ''));
+                } finally {
+                    window.isSavingData = false;
+                }
             });
+        };
+
+        // Mode TIMPA SEMUA: hapus seluruh data lalu isi persis dengan file backup
+        window.replaceWithBackupData = async function(imported) {
+            window.showLoader('Merestore Data... (Mohon jangan tutup)');
+            if (window.attApi.isRemote()) {
+                for (const col of ['students', 'calendarEvents']) await window.clearCollection(col);
+                await window.attApi.clearAll();
+                await window.db.collection('settings').doc('master_config').set(imported.settings);
+                await window.db.collection('jpConfig').doc('master_jp').set(imported.jpConfig);
+                const ops = [];
+                imported.students.forEach(s => ops.push(b => b.set(window.db.collection('students').doc(s.studentId), s)));
+                imported.calendarEvents.forEach(c => ops.push(b => b.set(window.db.collection('calendarEvents').doc(c.eventId), c)));
+                await window.commitInChunks(ops);
+                await window.attApi.saveMany(imported.attendanceDays);
+            }
+            const dayCount = imported.attendanceDays.length;
+            const data = JSON.parse(JSON.stringify(imported));
+            if (window.attApi.isRemote()) data.attendanceDays = []; // presensi dibaca dari server sesuai kebutuhan
+            window.dbStore = data;
+            window.hasLegacyAttendance = false;
+            return `Seluruh data diganti dengan isi file backup: ${imported.students.length} siswa, ${dayCount} dokumen presensi harian, ${imported.calendarEvents.length} hari libur.`;
+        };
+
+        // Mode GABUNGKAN: hanya menambahkan yang belum ada; data yang sudah ada tidak diubah
+        //  - Siswa       : ditambahkan bila NISN belum terdaftar
+        //  - Hari libur  : ditambahkan bila tanggalnya belum ada
+        //  - Presensi    : dokumen kelas+tanggal yang belum ada ditambahkan; bila sudah ada,
+        //                  hanya siswa yang belum tercatat di dokumen itu yang ditambahkan
+        //  - Pengaturan kop cetak & JP: tetap memakai yang sekarang
+        window.mergeBackupData = async function(imported) {
+            window.showLoader('Membandingkan data... (Mohon jangan tutup)');
+            const remote = window.attApi.isRemote();
+
+            // Siswa
+            const curStudents = window.dbStore.students || [];
+            const nisnSet = new Set(curStudents.map(s => s.nisn));
+            const idSet = new Set(curStudents.map(s => s.studentId));
+            const newStudents = [];
+            let skippedStudents = 0;
+            imported.students.forEach(s => {
+                if (nisnSet.has(s.nisn)) { skippedStudents++; return; }
+                const st = Object.assign({}, s);
+                if (!st.studentId || idSet.has(st.studentId)) st.studentId = window.newStudentId();
+                idSet.add(st.studentId);
+                nisnSet.add(st.nisn);
+                newStudents.push(st);
+            });
+
+            // Hari libur
+            const curCal = window.dbStore.calendarEvents || [];
+            const calDates = new Set(curCal.map(c => c.tanggal));
+            const calIds = new Set(curCal.map(c => c.eventId));
+            const newCal = [];
+            imported.calendarEvents.forEach(c => {
+                if (calDates.has(c.tanggal)) return;
+                const ev = Object.assign({}, c);
+                if (calIds.has(ev.eventId)) ev.eventId = 'CAL_' + ev.tanggal.replace(/-/g, '') + '_' + Date.now().toString(36);
+                calDates.add(ev.tanggal);
+                calIds.add(ev.eventId);
+                newCal.push(ev);
+            });
+
+            // Presensi
+            const existingDays = remote ? await window.attApi.all() : window.attApi.localList().slice();
+            const exMap = new Map(existingDays.map(d => [d.id, d]));
+            const daysToWrite = [];
+            let newDays = 0, mergedDays = 0;
+            imported.attendanceDays.forEach(fd => {
+                const ex = exMap.get(fd.id);
+                if (!ex) { daysToWrite.push(fd); newDays++; return; }
+                const recs = JSON.parse(JSON.stringify(ex.records || {}));
+                let added = 0;
+                Object.entries(fd.records || {}).forEach(([n, r]) => { if (!recs[n]) { recs[n] = r; added++; } });
+                if (added > 0) {
+                    daysToWrite.push(window.buildDayDoc(ex.date, ex.kelas, Math.max(ex.jpCount || 0, fd.jpCount || 0), recs));
+                    mergedDays++;
+                }
+            });
+            const unchangedDays = imported.attendanceDays.length - newDays - mergedDays;
+
+            window.showLoader('Menyimpan data gabungan...');
+            if (remote) {
+                const ops = [];
+                newStudents.forEach(s => ops.push(b => b.set(window.db.collection('students').doc(s.studentId), s)));
+                newCal.forEach(c => ops.push(b => b.set(window.db.collection('calendarEvents').doc(c.eventId), c)));
+                await window.commitInChunks(ops);
+            }
+            await window.attApi.saveMany(daysToWrite);
+
+            window.dbStore.students = curStudents.concat(newStudents);
+            window.dbStore.calendarEvents = curCal.concat(newCal);
+
+            const lines = [
+                `Siswa: ${newStudents.length} ditambahkan, ${skippedStudents} sudah ada (dilewati).`,
+                `Presensi: ${newDays} dokumen harian baru, ${mergedDays} dilengkapi, ${unchangedDays} sudah ada (dilewati).`,
+                `Hari libur: ${newCal.length} ditambahkan.`,
+                `Pengaturan kop cetak & JP tidak diubah.`
+            ];
+            return lines.join(' ');
         };
 
         // Pindahkan data presensi format lama (koleksi 'attendance') ke format baru
