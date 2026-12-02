@@ -163,22 +163,28 @@
                                 <p id="current-date-display" class="text-xs text-slate-500 font-medium mt-0.5"></p>
                             </div>
                             <div id="dashboard-date-controls" class="flex items-center gap-2 w-full sm:w-auto">
-                                <div class="flex items-center gap-2 bg-slate-50 p-1.5 rounded-xl border border-slate-200 w-full sm:w-auto">
-                                    <i class="fa-solid fa-calendar-days text-slate-400 text-xs ml-2"></i>
-                                    <input type="date" id="dashboard-date-picker" onchange="renderDashboardView()" class="px-2.5 py-1.5 rounded-lg border border-slate-200 text-xs font-bold text-slate-700 bg-white focus:outline-none cursor-pointer">
-                                    <button onclick="setDashboardToday()" class="px-3 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs transition-colors shrink-0 flex items-center gap-1 shadow-sm active:scale-95">
-                                        <i class="fa-solid fa-rotate-left text-[10px]"></i> Hari Ini
-                                    </button>
+                                <div class="flex flex-col gap-2 bg-slate-50 p-2 rounded-xl border border-slate-200 w-full sm:w-auto">
+                                    <div class="flex items-center gap-1.5 flex-wrap">
+                                        <i class="fa-solid fa-calendar-days text-slate-400 text-xs ml-1"></i>
+                                        <input type="date" id="dashboard-date-start" onchange="window.onDashboardRangeChange('start')" aria-label="Dari tanggal" class="px-2 py-1.5 rounded-lg border border-slate-200 text-xs font-bold text-slate-700 bg-white focus:outline-none cursor-pointer min-w-0 flex-1 sm:flex-none">
+                                        <span class="text-[11px] font-bold text-slate-400">s/d</span>
+                                        <input type="date" id="dashboard-date-picker" onchange="window.onDashboardRangeChange('end')" aria-label="Sampai tanggal" class="px-2 py-1.5 rounded-lg border border-slate-200 text-xs font-bold text-slate-700 bg-white focus:outline-none cursor-pointer min-w-0 flex-1 sm:flex-none">
+                                    </div>
+                                    <div class="flex gap-1.5">
+                                        <button type="button" data-preset="today" onclick="window.setDashboardRange('today')" class="dash-preset flex-1 px-2.5 py-1 rounded-lg text-[11px] font-bold transition-colors">Hari Ini</button>
+                                        <button type="button" data-preset="week" onclick="window.setDashboardRange('week')" class="dash-preset flex-1 px-2.5 py-1 rounded-lg text-[11px] font-bold transition-colors">Minggu Ini</button>
+                                        <button type="button" data-preset="month" onclick="window.setDashboardRange('month')" class="dash-preset flex-1 px-2.5 py-1 rounded-lg text-[11px] font-bold transition-colors">Bulan Ini</button>
+                                    </div>
                                 </div>
                             </div>
                         </div>
 
                         <!-- Admin Stats -->
-                        <div id="standard-stat-cards" class="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-5">
-                            <div class="clay-emboss-card p-5 text-slate-800 transition-all duration-300 hover:-translate-y-1 hover:shadow-xl flex flex-col justify-between relative overflow-hidden group">
+                        <div id="standard-stat-cards" class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-5">
+                            <div class="clay-emboss-card p-5 text-slate-800 transition-all duration-300 hover:-translate-y-1 hover:scale-[1.03] hover:shadow-xl flex flex-col justify-between relative overflow-hidden group">
                                 <div class="flex justify-between items-center mb-3">
                                     <span class="text-xs font-extrabold uppercase tracking-wider text-slate-500">Total Siswa Terdaftar</span>
-                                    <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-blue-500 to-sky-600 text-white flex items-center justify-center shadow-md shadow-blue-500/30">
+                                    <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-blue-500 to-sky-600 text-white flex items-center justify-center shadow-md shadow-blue-500/30 shrink-0">
                                         <i class="fa-solid fa-user-graduate text-sm"></i>
                                     </div>
                                 </div>
@@ -187,16 +193,40 @@
                                     <p class="text-[10px] font-bold text-blue-600 mt-1 flex items-center"><i class="fa-solid fa-circle text-[6px] mr-1"></i> Data dari Database Master</p>
                                 </div>
                             </div>
-                            <div class="clay-emboss-card p-5 text-slate-800 transition-all duration-300 hover:-translate-y-1 hover:shadow-xl flex flex-col justify-between relative overflow-hidden group">
+                            <div class="clay-emboss-card p-5 text-slate-800 transition-all duration-300 hover:-translate-y-1 hover:scale-[1.03] hover:shadow-xl flex flex-col justify-between relative overflow-hidden group">
                                 <div class="flex justify-between items-center mb-3">
                                     <span class="text-xs font-extrabold uppercase tracking-wider text-slate-500">Persentase Kehadiran Siswa</span>
-                                    <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-indigo-500 to-purple-600 text-white flex items-center justify-center shadow-md shadow-indigo-500/30">
+                                    <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-indigo-500 to-purple-600 text-white flex items-center justify-center shadow-md shadow-indigo-500/30 shrink-0">
                                         <i class="fa-solid fa-user-check text-sm"></i>
                                     </div>
                                 </div>
                                 <div>
                                     <h3 id="stat-avg-hadir" class="text-3xl sm:text-4xl font-black text-slate-800 tracking-tight">0%</h3>
-                                    <p class="text-[10px] font-bold text-indigo-600 mt-1 flex items-center"><i class="fa-solid fa-chart-line mr-1 text-[9px]"></i> Rerata Presensi Tanggal Dipilih</p>
+                                    <p class="text-[10px] font-bold text-indigo-600 mt-1 flex items-center"><i class="fa-solid fa-chart-line mr-1 text-[9px]"></i> <span id="stat-avg-hadir-note">JP hadir dari JP yang sudah diisi</span></p>
+                                </div>
+                            </div>
+                            <div class="clay-emboss-card p-5 text-slate-800 transition-all duration-300 hover:-translate-y-1 hover:scale-[1.03] hover:shadow-xl flex flex-col justify-between relative overflow-hidden group">
+                                <div class="flex justify-between items-center mb-3">
+                                    <span class="text-xs font-extrabold uppercase tracking-wider text-slate-500">Hari Efektif</span>
+                                    <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-amber-400 to-orange-500 text-white flex items-center justify-center shadow-md shadow-amber-500/30 shrink-0">
+                                        <i class="fa-solid fa-calendar-check text-sm"></i>
+                                    </div>
+                                </div>
+                                <div>
+                                    <h3 id="stat-hari-efektif" class="text-3xl sm:text-4xl font-black text-slate-800 tracking-tight">0</h3>
+                                    <p id="stat-hari-efektif-note" class="text-[10px] font-bold text-slate-500 mt-1">sesuai Pengaturan JP &amp; hari libur</p>
+                                </div>
+                            </div>
+                            <div class="clay-emboss-card p-5 text-slate-800 transition-all duration-300 hover:-translate-y-1 hover:scale-[1.03] hover:shadow-xl flex flex-col justify-between relative overflow-hidden group">
+                                <div class="flex justify-between items-center mb-3">
+                                    <span class="text-xs font-extrabold uppercase tracking-wider text-slate-500">Kelengkapan Input</span>
+                                    <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-emerald-500 to-teal-600 text-white flex items-center justify-center shadow-md shadow-emerald-500/30 shrink-0">
+                                        <i class="fa-solid fa-clipboard-check text-sm"></i>
+                                    </div>
+                                </div>
+                                <div>
+                                    <h3 id="stat-kelengkapan" class="text-3xl sm:text-4xl font-black text-slate-800 tracking-tight">0%</h3>
+                                    <p id="stat-kelengkapan-note" class="text-[10px] font-bold text-slate-500 mt-1">sesi kelas yang sudah diisi</p>
                                 </div>
                             </div>
                         </div>
@@ -207,7 +237,7 @@
                                 <div>
                                     <h3 class="text-sm font-bold text-slate-800 flex items-center"><i class="fa-solid fa-list-check text-blue-600 mr-2"></i> Status Pengisian Presensi Harian</h3>
                                     <p class="text-xs text-slate-500">Monitoring penginputan presensi kelas periode: <strong id="status-widget-date" class="text-slate-700"></strong></p>
-                                    <p class="text-[10px] text-slate-400 mt-0.5"><i class="fa-solid fa-hand-pointer mr-1"></i>Klik kelas yang belum diisi untuk melihat rincian sesinya.</p>
+                                    <p class="text-[10px] text-slate-400 mt-0.5"><i class="fa-solid fa-hand-pointer mr-1"></i>Klik kelas yang belum diisi untuk melihat semua sesi (tanggal) yang belum diisi, lalu klik sesinya untuk langsung mengisi presensi.</p>
                                 </div>
                                 <span id="status-widget-summary" class="px-3 py-1 rounded-full text-xs font-bold bg-blue-100 text-blue-700">0 dari 0 Kelas Selesai</span>
                             </div>
@@ -229,6 +259,34 @@
                             </div>
                         </div>
 
+                        <!-- Admin: Ringkasan Kehadiran Periode (grafik) -->
+                        <div id="admin-charts-widget" class="space-y-4">
+                            <div class="grid grid-cols-1 lg:grid-cols-5 gap-4">
+                                <div class="lg:col-span-2 glass-card rounded-2xl p-5 border border-slate-200 bg-white">
+                                    <h3 class="text-sm font-bold text-slate-800"><i class="fa-solid fa-chart-pie text-blue-600 mr-2"></i>Komposisi Kehadiran</h3>
+                                    <p id="chart-komposisi-sub" class="text-[11px] text-slate-500 mt-0.5"></p>
+                                    <div id="chart-komposisi" class="mt-3"></div>
+                                </div>
+                                <div class="lg:col-span-3 glass-card rounded-2xl p-5 border border-slate-200 bg-white min-w-0">
+                                    <h3 class="text-sm font-bold text-slate-800"><i class="fa-solid fa-chart-column text-blue-600 mr-2"></i>Tren Ketidakhadiran Harian</h3>
+                                    <p class="text-[11px] text-slate-500 mt-0.5">% JP Izin, Sakit, dan Alpa per hari efektif. Arahkan kursor ke batang untuk rincian.</p>
+                                    <div id="chart-tren" class="mt-3"></div>
+                                </div>
+                            </div>
+                            <div class="grid grid-cols-1 lg:grid-cols-5 gap-4">
+                                <div class="lg:col-span-3 glass-card rounded-2xl p-5 border border-slate-200 bg-white min-w-0">
+                                    <h3 class="text-sm font-bold text-slate-800"><i class="fa-solid fa-school text-blue-600 mr-2"></i>Kehadiran per Kelas</h3>
+                                    <p class="text-[11px] text-slate-500 mt-0.5">Diurutkan dari persentase hadir terendah. Klik kelas untuk membuka rekapnya.</p>
+                                    <div id="chart-kelas" class="mt-3 space-y-2.5"></div>
+                                </div>
+                                <div class="lg:col-span-2 glass-card rounded-2xl p-5 border border-slate-200 bg-white">
+                                    <h3 class="text-sm font-bold text-slate-800"><i class="fa-solid fa-user-xmark text-rose-600 mr-2"></i>Siswa Paling Sering Tidak Hadir</h3>
+                                    <p class="text-[11px] text-slate-500 mt-0.5">Berdasarkan jumlah JP Izin + Sakit + Alpa. Klik nama untuk rinciannya.</p>
+                                    <div id="chart-siswa" class="mt-3 space-y-1.5"></div>
+                                </div>
+                            </div>
+                        </div>
+
                         <!-- Student Dashboard Widget -->
                         <div id="student-dashboard-widget" class="hidden space-y-6">
                             <div class="bg-gradient-to-r from-blue-700 via-indigo-700 to-blue-800 rounded-3xl p-6 sm:p-8 text-white shadow-xl flex flex-col md:flex-row justify-between items-start md:items-center gap-6">
@@ -239,25 +297,45 @@
                                 </div>
                                 <div class="w-full md:w-auto bg-white/10 backdrop-blur-md rounded-2xl p-4 text-center border border-white/20 shadow-inner min-w-[200px]">
                                     <h3 id="student-dash-percent" class="text-3xl sm:text-4xl font-black text-emerald-300">0%</h3>
-                                    <p class="text-[10px] font-bold uppercase tracking-widest text-blue-100 mt-1">Total Kehadiran</p>
+                                    <p class="text-[10px] font-bold uppercase tracking-widest text-blue-100 mt-1">Kehadiran (JP)</p>
+                                    <p id="student-dash-percent-note" class="text-[10px] text-blue-100/80 mt-1"></p>
                                 </div>
                             </div>
                             <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
-                                <div class="glass-card rounded-2xl p-5 border-2 border-emerald-300/80 bg-emerald-50/30 text-center shadow-sm">
-                                    <h3 id="student-stat-hadir" class="text-3xl font-black text-emerald-600">0</h3>
+                                <div class="glass-card rounded-2xl p-5 border-2 border-emerald-300/80 bg-emerald-50/30 text-center shadow-sm transition-all duration-300 hover:-translate-y-1 hover:scale-[1.03] hover:shadow-xl">
+                                    <h3 id="student-stat-hadir" class="text-3xl font-black text-emerald-600 tabular-nums">0</h3>
                                     <p class="text-xs font-black uppercase tracking-wider text-emerald-800 mt-1">HADIR (JP)</p>
+                                    <p id="student-stat-hadir-hari" class="text-[11px] font-bold text-emerald-700/80 mt-0.5">0 hari</p>
                                 </div>
-                                <div class="glass-card rounded-2xl p-5 border-2 border-amber-300/80 bg-amber-50/30 text-center shadow-sm">
-                                    <h3 id="student-stat-izin" class="text-3xl font-black text-amber-600">0</h3>
+                                <div class="glass-card rounded-2xl p-5 border-2 border-amber-300/80 bg-amber-50/30 text-center shadow-sm transition-all duration-300 hover:-translate-y-1 hover:scale-[1.03] hover:shadow-xl">
+                                    <h3 id="student-stat-izin" class="text-3xl font-black text-amber-600 tabular-nums">0</h3>
                                     <p class="text-xs font-black uppercase tracking-wider text-amber-800 mt-1">IZIN (JP)</p>
+                                    <p id="student-stat-izin-hari" class="text-[11px] font-bold text-amber-700/80 mt-0.5">0 hari</p>
                                 </div>
-                                <div class="glass-card rounded-2xl p-5 border-2 border-sky-300/80 bg-sky-50/30 text-center shadow-sm">
-                                    <h3 id="student-stat-sakit" class="text-3xl font-black text-sky-600">0</h3>
+                                <div class="glass-card rounded-2xl p-5 border-2 border-sky-300/80 bg-sky-50/30 text-center shadow-sm transition-all duration-300 hover:-translate-y-1 hover:scale-[1.03] hover:shadow-xl">
+                                    <h3 id="student-stat-sakit" class="text-3xl font-black text-sky-600 tabular-nums">0</h3>
                                     <p class="text-xs font-black uppercase tracking-wider text-sky-800 mt-1">SAKIT (JP)</p>
+                                    <p id="student-stat-sakit-hari" class="text-[11px] font-bold text-sky-700/80 mt-0.5">0 hari</p>
                                 </div>
-                                <div class="glass-card rounded-2xl p-5 border-2 border-rose-300/80 bg-rose-50/30 text-center shadow-sm">
-                                    <h3 id="student-stat-alpa" class="text-3xl font-black text-rose-600">0</h3>
+                                <div class="glass-card rounded-2xl p-5 border-2 border-rose-300/80 bg-rose-50/30 text-center shadow-sm transition-all duration-300 hover:-translate-y-1 hover:scale-[1.03] hover:shadow-xl">
+                                    <h3 id="student-stat-alpa" class="text-3xl font-black text-rose-600 tabular-nums">0</h3>
                                     <p class="text-xs font-black uppercase tracking-wider text-rose-800 mt-1">ALPA (JP)</p>
+                                    <p id="student-stat-alpa-hari" class="text-[11px] font-bold text-rose-700/80 mt-0.5">0 hari</p>
+                                </div>
+                            </div>
+                            <div class="grid grid-cols-1 lg:grid-cols-5 gap-4">
+                                <div class="lg:col-span-2 glass-card rounded-2xl p-5 border border-slate-200 bg-white">
+                                    <h3 class="text-sm font-bold text-slate-800"><i class="fa-solid fa-chart-pie text-blue-600 mr-2"></i>Komposisi Kehadiran Saya</h3>
+                                    <p id="student-chart-sub" class="text-[11px] text-slate-500 mt-0.5"></p>
+                                    <div id="student-chart-komposisi" class="mt-3"></div>
+                                </div>
+                                <div class="lg:col-span-3 glass-card rounded-2xl p-5 border border-slate-200 bg-white min-w-0">
+                                    <div class="flex items-start justify-between gap-3">
+                                        <div class="min-w-0"><h3 class="text-sm font-bold text-slate-800"><i class="fa-solid fa-calendar-days text-blue-600 mr-2"></i>Kalender Kehadiran Saya</h3>
+                                        <p class="text-[11px] text-slate-500 mt-0.5">Satu kotak = satu hari efektif. Titik putih = tidak hadir di sebagian JP.</p></div>
+                                        <button type="button" onclick="window.openRekapDetail(window.currentUser.data.nisn)" class="shrink-0 px-3 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-700 text-white text-[11px] font-bold"><i class="fa-solid fa-list mr-1"></i>Rincian</button>
+                                    </div>
+                                    <div id="student-chart-kalender" class="mt-3"></div>
                                 </div>
                             </div>
                         </div>
@@ -362,16 +440,32 @@
                                 <i class="fa-solid fa-file-pdf mr-2 text-sm"></i> Cetak Laporan PDF
                             </button>
                         </div>
-                        <div id="rekap-filter-grid" class="glass-card rounded-2xl p-4 bg-white border border-slate-200 grid grid-cols-1 sm:grid-cols-3 gap-3">
+                        <div id="rekap-filter-grid" class="glass-card rounded-2xl p-4 bg-white border border-slate-200 grid grid-cols-1 sm:grid-cols-4 gap-3">
+                            <div><label class="block text-xs font-bold text-slate-700 mb-1">Hitung Per</label><select id="rekap-filter-satuan" onchange="renderRekapLaporan()" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs font-semibold focus:outline-none"><option value="hari">Hari</option><option value="jp">Jam Pelajaran (JP)</option></select></div>
                             <div id="container-filter-kelas"><label class="block text-xs font-bold text-slate-700 mb-1">Filter Kelas</label><select id="rekap-filter-kelas" onchange="renderRekapLaporan()" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs font-semibold focus:outline-none"><option value="">Semua Kelas</option></select></div>
                             <div><label class="block text-xs font-bold text-slate-700 mb-1">Dari Tanggal</label><input type="date" id="rekap-filter-date-start" onchange="renderRekapLaporan()" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs font-semibold focus:outline-none"></div>
                             <div><label class="block text-xs font-bold text-slate-700 mb-1">Sampai Tanggal</label><input type="date" id="rekap-filter-date-end" onchange="renderRekapLaporan()" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs font-semibold focus:outline-none"></div>
                         </div>
+                        <p id="rekap-satuan-note" class="text-[11px] text-slate-500 px-1"></p>
                         <div class="glass-card rounded-2xl p-4 bg-white border border-slate-200 overflow-x-auto">
                             <table class="w-full text-xs text-left">
-                                <thead><tr class="bg-slate-100 text-slate-600 uppercase font-bold text-[11px]"><th class="p-2.5">NISN</th><th class="p-2.5">Nama Siswa</th><th class="p-2.5">Kelas</th><th class="p-2.5 text-center">Total JP</th><th class="p-2.5 text-center text-emerald-700">Hadir</th><th class="p-2.5 text-center text-amber-700">Izin</th><th class="p-2.5 text-center text-sky-700">Sakit</th><th class="p-2.5 text-center text-rose-700">Alpa</th><th class="p-2.5 text-center">% H</th><th class="p-2.5 text-center">% I</th><th class="p-2.5 text-center">% S</th><th class="p-2.5 text-center">% A</th></tr></thead>
+                                <thead><tr class="bg-slate-100 text-slate-600 uppercase font-bold text-[11px]"><th class="p-2.5">NISN</th><th class="p-2.5">Nama Siswa</th><th class="p-2.5">Kelas</th><th id="rekap-th-total" class="p-2.5 text-center">Total Hari</th><th class="p-2.5 text-center text-emerald-700">Hadir</th><th class="p-2.5 text-center text-amber-700">Izin</th><th class="p-2.5 text-center text-sky-700">Sakit</th><th class="p-2.5 text-center text-rose-700">Alpa</th><th class="p-2.5 text-center text-slate-500">Belum Diisi</th><th class="p-2.5 text-center">% H</th><th class="p-2.5 text-center">% I</th><th class="p-2.5 text-center">% S</th><th class="p-2.5 text-center">% A</th></tr></thead>
                                 <tbody id="rekap-table-body" class="divide-y divide-slate-100"></tbody>
                             </table>
+                        </div>
+                        <!-- Khusus akun siswa: rincian kehadiran sendiri -->
+                        <div id="my-detail-panel" class="hidden glass-card rounded-2xl p-4 bg-white border border-slate-200 space-y-3">
+                            <div class="flex items-start justify-between gap-3">
+                                <div class="min-w-0"><h3 class="text-sm font-extrabold text-slate-800">Rincian Kehadiran Saya</h3><p id="my-detail-sub" class="text-[11px] text-slate-500 mt-0.5"></p><p id="my-detail-name" class="hidden"></p></div>
+                                <button type="button" onclick="window.refreshStudentData(true).then(() => window.renderRekapLaporan())" class="shrink-0 px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-[11px] font-bold"><i class="fa-solid fa-rotate mr-1"></i>Perbarui</button>
+                            </div>
+                            <p id="my-detail-updated" class="text-[10px] text-slate-400"></p>
+                            <div id="my-detail-summary" class="grid grid-cols-5 gap-1.5"></div>
+                            <div class="flex gap-1.5">
+                                <button type="button" id="my-detail-tab-absen" onclick="window.setRekapDetailFilter('absen', 'my-detail')" class="flex-1 py-1.5 rounded-lg text-[11px] font-bold">Tidak Hadir / Tidak Penuh</button>
+                                <button type="button" id="my-detail-tab-semua" onclick="window.setRekapDetailFilter('semua', 'my-detail')" class="flex-1 py-1.5 rounded-lg text-[11px] font-bold">Semua Hari Efektif</button>
+                            </div>
+                            <div id="my-detail-list" class="space-y-2"></div>
                         </div>
                     </section>
 
@@ -437,10 +531,10 @@
                         <div id="legacy-migration-card" class="hidden rounded-2xl p-5 bg-amber-50/70 border border-amber-200 space-y-3">
                             <div class="flex items-center space-x-3">
                                 <div class="w-8 h-8 rounded-xl bg-amber-100 flex items-center justify-center text-amber-600 shrink-0"><i class="fa-solid fa-right-left text-base"></i></div>
-                                <div><h3 class="text-sm font-bold text-amber-900">Migrasi Data Presensi Format Lama</h3><p class="text-xs text-amber-700">Ditemukan data presensi format lama (1 dokumen per siswa per JP). Data ini belum ikut tampil di dashboard &amp; rekap.</p></div>
+                                <div><h3 class="text-sm font-bold text-amber-900">Migrasi Data Presensi Format Lama</h3><p class="text-xs text-amber-700">Ditemukan data presensi format lama. Data ini belum ikut tampil di dashboard &amp; rekap sampai dimigrasi.</p></div>
                             </div>
                             <div class="flex flex-col sm:flex-row gap-2 sm:items-center justify-between p-3.5 rounded-xl bg-white border border-amber-200">
-                                <p class="text-[11px] text-slate-600 leading-relaxed">Klik tombol untuk memindahkan data ke format baru (1 dokumen per kelas per tanggal). Lakukan <strong>Download Backup</strong> terlebih dahulu.</p>
+                                <p class="text-[11px] text-slate-600 leading-relaxed">Klik tombol untuk memindahkan data ke format baru yang lebih hemat (1 dokumen per kelas per bulan). Lakukan <strong>Download Backup</strong> terlebih dahulu.</p>
                                 <button onclick="window.migrateLegacyAttendance()" class="px-4 py-2 bg-amber-600 hover:bg-amber-700 text-white font-bold rounded-xl text-xs shrink-0 flex items-center shadow-sm"><i class="fa-solid fa-right-left mr-1.5"></i> Migrasi Sekarang</button>
                             </div>
                         </div>
@@ -495,6 +589,18 @@
     <!-- MODAL 6: Rincian Sesi Belum Diisi -->
     <div id="modal-unfilled" class="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 backdrop-blur-sm hidden p-4" onclick="if(event.target===this) closeModal('modal-unfilled')"><div class="bg-white rounded-2xl p-6 max-w-md w-full shadow-2xl space-y-4 max-h-[85vh] flex flex-col"><div class="flex justify-between items-start pb-3 border-b border-slate-100 shrink-0"><div><h3 class="text-sm font-extrabold text-slate-800">Sesi Belum Diisi</h3><p id="modal-unfilled-subtitle" class="text-xs text-slate-500 mt-0.5"></p></div><button onclick="closeModal('modal-unfilled')" class="text-slate-400 hover:text-slate-600"><i class="fa-solid fa-xmark"></i></button></div><p class="text-[11px] text-slate-500 shrink-0">Pilih sesi untuk langsung membuka lembar presensinya.</p><div id="modal-unfilled-list" class="space-y-2 overflow-y-auto custom-scrollbar pr-1"></div><button onclick="closeModal('modal-unfilled')" class="w-full py-2.5 bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold rounded-xl text-xs shrink-0">Tutup</button></div></div>
 
+    <!-- MODAL 8: Rincian Kehadiran Siswa -->
+    <div id="modal-rekap-detail" class="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 backdrop-blur-sm hidden p-4" onclick="if(event.target===this) closeModal('modal-rekap-detail')"><div class="bg-white rounded-2xl p-5 max-w-lg w-full shadow-2xl space-y-3 max-h-[90vh] flex flex-col">
+        <div class="flex justify-between items-start pb-3 border-b border-slate-100 shrink-0"><div class="min-w-0"><h3 id="rekap-detail-name" class="text-sm font-extrabold text-slate-800 truncate">Rincian Kehadiran</h3><p id="rekap-detail-sub" class="text-[11px] text-slate-500 mt-0.5"></p></div><button onclick="closeModal('modal-rekap-detail')" class="text-slate-400 hover:text-slate-600 ml-3"><i class="fa-solid fa-xmark"></i></button></div>
+        <div id="rekap-detail-summary" class="grid grid-cols-5 gap-1.5 shrink-0"></div>
+        <div class="flex gap-1.5 shrink-0">
+            <button type="button" id="rekap-detail-tab-absen" onclick="window.setRekapDetailFilter('absen')" class="flex-1 py-1.5 rounded-lg text-[11px] font-bold">Tidak Hadir / Tidak Penuh</button>
+            <button type="button" id="rekap-detail-tab-semua" onclick="window.setRekapDetailFilter('semua')" class="flex-1 py-1.5 rounded-lg text-[11px] font-bold">Semua Hari Efektif</button>
+        </div>
+        <div id="rekap-detail-list" class="space-y-2 overflow-y-auto custom-scrollbar pr-1 min-h-0"></div>
+        <button onclick="closeModal('modal-rekap-detail')" class="w-full py-2.5 bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold rounded-xl text-xs shrink-0">Tutup</button>
+    </div></div>
+
     <!-- MODAL 7: Pilih Mode Restore -->
     <div id="modal-restore-mode" class="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 backdrop-blur-sm hidden p-4"><div class="bg-white rounded-2xl p-6 max-w-md w-full shadow-2xl space-y-4">
         <div class="flex justify-between items-start pb-3 border-b border-slate-100"><div><h3 class="text-sm font-extrabold text-slate-800">Pilih Cara Restore</h3><p id="restore-file-info" class="text-[11px] text-slate-500 mt-0.5"></p></div><button onclick="closeModal('modal-restore-mode')" class="text-slate-400 hover:text-slate-600"><i class="fa-solid fa-xmark"></i></button></div>
@@ -510,7 +616,7 @@
     </div></div>
 
     <!-- MODAL 5: Add Calendar Event -->
-    <div id="modal-add-calendar" class="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 backdrop-blur-sm hidden p-4"><div class="bg-white rounded-2xl p-6 max-w-md w-full shadow-2xl space-y-4"><div class="flex justify-between items-center pb-3 border-b border-slate-100"><h3 class="text-sm font-extrabold text-slate-800">Tambah Tanggal Libur</h3><button onclick="closeModal('modal-add-calendar')" class="text-slate-400 hover:text-slate-600"><i class="fa-solid fa-xmark"></i></button></div><form onsubmit="submitAddCalendar(event)" class="space-y-3"><div><label class="block text-xs font-bold text-slate-700 mb-1">Tanggal</label><input type="date" id="add-calendar-date" required class="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-blue-500"></div><div><label class="block text-xs font-bold text-slate-700 mb-1">Keterangan Libur / Acara</label><input type="text" id="add-calendar-ket" placeholder="Contoh: HUT Kemerdekaan RI" required class="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-blue-500"></div><div class="flex gap-2 pt-2 justify-end"><button type="button" onclick="closeModal('modal-add-calendar')" class="px-4 py-2 bg-slate-100 text-slate-600 font-bold rounded-xl text-xs">Batal</button><button type="submit" class="px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white font-bold rounded-xl text-xs shadow-md">Simpan Libur</button></div></form></div></div>
+    <div id="modal-add-calendar" class="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 backdrop-blur-sm hidden p-4"><div class="bg-white rounded-2xl p-6 max-w-md w-full shadow-2xl space-y-4"><div class="flex justify-between items-center pb-3 border-b border-slate-100"><h3 class="text-sm font-extrabold text-slate-800">Tambah Hari Libur / Tidak Efektif</h3><button onclick="closeModal('modal-add-calendar')" class="text-slate-400 hover:text-slate-600"><i class="fa-solid fa-xmark"></i></button></div><form onsubmit="submitAddCalendar(event)" class="space-y-3"><div class="grid grid-cols-2 gap-2"><div><label class="block text-xs font-bold text-slate-700 mb-1">Dari Tanggal</label><input type="date" id="add-calendar-date" required onchange="const e=document.getElementById('add-calendar-date-end'); if(!e.value || e.value < this.value) e.value=this.value; window.updateCalendarRangeInfo()" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-blue-500"></div><div><label class="block text-xs font-bold text-slate-700 mb-1">Sampai Tanggal</label><input type="date" id="add-calendar-date-end" onchange="window.updateCalendarRangeInfo()" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-blue-500"></div></div><p id="add-calendar-range-info" class="text-[11px] text-slate-500 -mt-1">Untuk libur satu hari, isi tanggal yang sama (atau kosongkan "Sampai Tanggal").</p><div><label class="block text-xs font-bold text-slate-700 mb-1">Keterangan Libur / Acara</label><input type="text" id="add-calendar-ket" placeholder="Contoh: HUT Kemerdekaan RI" required class="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-blue-500"></div><div class="flex gap-2 pt-2 justify-end"><button type="button" onclick="closeModal('modal-add-calendar')" class="px-4 py-2 bg-slate-100 text-slate-600 font-bold rounded-xl text-xs">Batal</button><button type="submit" class="px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white font-bold rounded-xl text-xs shadow-md">Simpan Libur</button></div></form></div></div>
 
     <script>
         // =========================================================================
@@ -577,18 +683,17 @@
         };
 
         // =========================================================================
-        // DATA PRESENSI (STRUKTUR BARU)
-        // Koleksi 'attendanceDays': 1 dokumen = 1 kelas pada 1 tanggal.
-        //   id     : <kelasKey>__<YYYY-MM-DD>
-        //   isi    : { id, date, kelas, jpCount, updatedAt,
-        //              summary: {Hadir, Izin, Sakit, Alpa, total},
-        //              records: { <nisn>: { nama, s: [status JP1, JP2, ...] } } }
-        // Keuntungan: simpan presensi 1 kelas = 1 tulis; dashboard 1 tanggal = (jumlah kelas) baca;
-        // rekap hanya membaca rentang tanggal yang dipilih.
-        // Koleksi lama 'attendance' (1 dokumen per siswa per JP) bisa dimigrasi dari menu Pengaturan.
+        // DATA PRESENSI
+        // Di dalam aplikasi, presensi diolah sebagai "dokumen harian" (1 kelas pada 1 tanggal):
+        //   { id: <kelasKey>__<YYYY-MM-DD>, date, kelas, jpCount, updatedAt,
+        //     summary: {Hadir, Izin, Sakit, Alpa, total},
+        //     records: { <nisn>: { nama, s: [status JP1, JP2, ...] } } }
+        // Penyimpanan di Firestore memakai dokumen BULANAN per kelas (lihat window.attApi).
+        // Data format lama ('attendance' dan 'attendanceDays') bisa dimigrasi dari menu Pengaturan.
         // =========================================================================
-        window.ATT_COL = 'attendanceDays';
-        window.LEGACY_ATT_COL = 'attendance';
+        window.ATT_COL = 'attendanceMonths';      // format aktif: 1 dokumen per kelas per bulan
+        window.DAY_COL_V2 = 'attendanceDays';     // format sebelumnya: 1 dokumen per kelas per tanggal
+        window.LEGACY_ATT_COL = 'attendance';     // format paling lama: 1 dokumen per siswa per JP
         window.STATUSES = ['Hadir', 'Izin', 'Sakit', 'Alpa'];
 
         // Nama kelas -> potongan ID dokumen yang aman (tanpa '/', '_' dan '.')
@@ -653,7 +758,44 @@
             });
         };
 
-        // Akses data presensi: Firestore (mode online) atau memori (mode offline)
+        // Akses data presensi.
+        // Mode online (Firestore) — koleksi 'attendanceMonths': 1 dokumen = 1 kelas dalam 1 BULAN
+        //   id  : <kelasKey>__<YYYY-MM>
+        //   isi : { id, kelas, month, updatedAt,
+        //           names: { <nisn>: nama },
+        //           days : { 'YYYY-MM-DD': { jp, at, r: { <nisn>: 'HHHHAHHHHH' } } } }   (H/I/S/A, '-' = kosong)
+        //   Hemat kuota: dashboard 1 bulan = (jumlah kelas) baca; login siswa = (jumlah bulan) baca;
+        //   simpan presensi 1 kelas = 1 tulis.
+        // Di luar lapisan ini, aplikasi tetap bekerja dengan "dokumen harian" (lihat buildDayDoc).
+        // Mode offline — dokumen harian disimpan di memori (dbStore.attendanceDays).
+        window.STATUS_CODE = { Hadir: 'H', Izin: 'I', Sakit: 'S', Alpa: 'A' };
+        window.CODE_STATUS = { H: 'Hadir', I: 'Izin', S: 'Sakit', A: 'Alpa' };
+        window.encodeStatuses = arr => (arr || []).map(s => window.STATUS_CODE[s] || '-').join('');
+        window.decodeStatuses = str => String(str || '').split('').map(c => window.CODE_STATUS[c] || null);
+        window.monthDocId = (kelas, month) => `${window.kelasKey(kelas)}__${month}`;
+
+        // Dokumen bulanan -> daftar dokumen harian
+        window.monthToDayDocs = function(m) {
+            if (!m || !m.days) return [];
+            const names = m.names || {};
+            return Object.entries(m.days).map(([date, d]) => {
+                const records = {};
+                Object.entries((d && d.r) || {}).forEach(([n, code]) => {
+                    records[n] = { nama: names[n] || '', s: window.decodeStatuses(code) };
+                });
+                const doc = window.buildDayDoc(date, m.kelas, d && d.jp, records);
+                doc.updatedAt = (d && d.at) || m.updatedAt || doc.updatedAt;
+                return doc;
+            });
+        };
+
+        window.ATT_CACHE_TTL = 2 * 60 * 1000;
+        window.monthsBetween = function(sm, em) {
+            const out = []; let [y, m] = sm.split('-').map(Number); const [ey, emo] = em.split('-').map(Number);
+            while ((y < ey || (y === ey && m <= emo)) && out.length < 240) { out.push(`${y}-${String(m).padStart(2, '0')}`); m++; if (m > 12) { m = 1; y++; } }
+            return out;
+        }; // data presensi di-cache 2 menit lalu dibaca ulang
+
         window.attApi = {
             _cache: new Map(),
             isRemote() { return !!(window.db && !window.IS_PREVIEW); },
@@ -661,25 +803,61 @@
                 if (!Array.isArray(window.dbStore.attendanceDays)) window.dbStore.attendanceDays = [];
                 return window.dbStore.attendanceDays;
             },
-            invalidate() { this._cache.clear(); },
+            _monthAll: new Map(), // 'YYYY-MM' -> {t, docs} hasil query semua kelas per bulan
+            invalidate() { this._cache.clear(); this._monthAll.clear(); },
             async _cached(key, loader) {
-                if (this._cache.has(key)) return this._cache.get(key);
+                const hit = this._cache.get(key);
+                if (hit && (Date.now() - hit.t) < window.ATT_CACHE_TTL) return hit.data;
                 const data = await loader();
-                this._cache.set(key, data);
+                this._cache.set(key, { t: Date.now(), data });
                 return data;
             },
+            // Baca dokumen bulanan (opsional: satu kelas; rentang bulan 'YYYY-MM')
+            async _months(kelas, sm, em) {
+                // Rentang bulan jelas: pakai cache per bulan agar bulan yang sudah dibaca tidak dibaca ulang
+                if (sm && em) {
+                    const list = window.monthsBetween(sm, em);
+                    const fresh = m => { const h = this._monthAll.get(m); return h && (Date.now() - h.t) < window.ATT_CACHE_TTL; };
+                    if (kelas && list.every(fresh)) {
+                        const k = String(kelas).trim();
+                        return list.flatMap(m => this._monthAll.get(m).docs).filter(d => String(d.kelas || '').trim() === k);
+                    }
+                    if (!kelas) {
+                        const missing = list.filter(m => !fresh(m));
+                        if (missing.length) {
+                            const docs = (await window.db.collection(window.ATT_COL).where('month', '>=', missing[0]).where('month', '<=', missing[missing.length - 1]).get()).docs.map(d => d.data());
+                            const t = Date.now();
+                            window.monthsBetween(missing[0], missing[missing.length - 1]).forEach(m => this._monthAll.set(m, { t, docs: docs.filter(d => d.month === m) }));
+                        }
+                        return list.flatMap(m => this._monthAll.get(m).docs);
+                    }
+                }
+                const key = `m:${kelas ? window.kelasKey(kelas) : '*'}:${sm || ''}:${em || ''}`;
+                return this._cached(key, async () => {
+                    let q = window.db.collection(window.ATT_COL);
+                    if (kelas) {
+                        // Rentang pada ID dokumen: tidak butuh composite index
+                        const prefix = window.kelasKey(kelas) + '__';
+                        const FP = firebase.firestore.FieldPath.documentId();
+                        q = q.where(FP, '>=', prefix + (sm || '')).where(FP, '<=', prefix + (em || ''));
+                    } else {
+                        if (sm) q = q.where('month', '>=', sm);
+                        if (em) q = q.where('month', '<=', em);
+                    }
+                    return (await q.get()).docs.map(d => d.data());
+                });
+            },
             async getClassDay(kelas, date) {
-                const id = window.dayDocId(kelas, date);
-                if (!this.isRemote()) return this.localList().find(d => d.id === id) || null;
-                const snap = await window.db.collection(window.ATT_COL).doc(id).get();
-                return snap.exists ? snap.data() : null;
+                if (!this.isRemote()) return this.localList().find(d => d.id === window.dayDocId(kelas, date)) || null;
+                // Selalu baca langsung dari server (1 baca) agar lembar presensi selalu terbaru
+                const snap = await window.db.collection(window.ATT_COL).doc(window.monthDocId(kelas, date.slice(0, 7))).get();
+                if (!snap.exists) return null;
+                return window.monthToDayDocs(snap.data()).find(d => d.date === date) || null;
             },
             async byDate(date) {
-                if (!this.isRemote()) return this.localList().filter(d => d.date === date);
-                return this._cached('date:' + date, async () =>
-                    (await window.db.collection(window.ATT_COL).where('date', '==', date).get()).docs.map(d => d.data()));
+                return this.byRange({ start: date, end: date });
             },
-            // Dokumen dalam rentang tanggal (opsional), untuk satu kelas (opsional)
+            // Dokumen harian dalam rentang tanggal (opsional), untuk satu kelas (opsional)
             async byRange(opts) {
                 const { start, end, kelas } = opts || {};
                 const inRange = d => (!start || d.date >= start) && (!end || d.date <= end);
@@ -687,36 +865,51 @@
                     const prefix = kelas ? window.kelasKey(kelas) + '__' : '';
                     return this.localList().filter(d => inRange(d) && (!prefix || d.id.startsWith(prefix)));
                 }
-                const key = `range:${kelas ? window.kelasKey(kelas) : '*'}:${start || ''}:${end || ''}`;
-                return this._cached(key, async () => {
-                    let q = window.db.collection(window.ATT_COL);
-                    if (kelas) {
-                        // Rentang pada ID dokumen: tidak butuh composite index
-                        const prefix = window.kelasKey(kelas) + '__';
-                        const FP = firebase.firestore.FieldPath.documentId();
-                        q = q.where(FP, '>=', prefix + (start || '')).where(FP, '<=', prefix + (end || ''));
-                    } else {
-                        if (start) q = q.where('date', '>=', start);
-                        if (end) q = q.where('date', '<=', end);
-                    }
-                    return (await q.get()).docs.map(d => d.data());
-                });
+                const months = await this._months(kelas, start ? start.slice(0, 7) : '', end ? end.slice(0, 7) : '');
+                return months.flatMap(m => window.monthToDayDocs(m)).filter(inRange);
             },
             async all() { this.invalidate(); return this.byRange({}); },
+            // Simpan / timpa dokumen harian (per kelas per tanggal)
             async saveMany(docs) {
                 if (!docs || docs.length === 0) return;
-                if (this.isRemote()) {
-                    const col = window.db.collection(window.ATT_COL);
-                    await window.commitInChunks(docs.map(d => b => b.set(col.doc(d.id), d)));
-                    this.invalidate();
+                if (!this.isRemote()) {
+                    const ids = new Set(docs.map(d => d.id));
+                    window.dbStore.attendanceDays = this.localList().filter(d => !ids.has(d.id)).concat(docs);
                     return;
                 }
-                const ids = new Set(docs.map(d => d.id));
-                window.dbStore.attendanceDays = this.localList().filter(d => !ids.has(d.id)).concat(docs);
+                const col = window.db.collection(window.ATT_COL);
+                const FieldPath = firebase.firestore.FieldPath;
+                const groups = new Map();
+                docs.forEach(d => {
+                    const kelas = String(d.kelas || '').trim();
+                    const month = String(d.date).slice(0, 7);
+                    const id = window.monthDocId(kelas, month);
+                    if (!groups.has(id)) groups.set(id, { kelas, month, days: [] });
+                    groups.get(id).days.push(d);
+                });
+                const now = new Date().toISOString();
+                const ops = [];
+                groups.forEach((g, id) => {
+                    const ref = col.doc(id);
+                    const names = {};
+                    g.days.forEach(d => Object.entries(d.records || {}).forEach(([n, r]) => { if (r && r.nama) names[n] = r.nama; }));
+                    // 1) buat/perbarui info dokumen bulanan (merge: hari lain tidak tersentuh)
+                    ops.push(b => b.set(ref, { id, kelas: g.kelas, month: g.month, updatedAt: now, names }, { merge: true }));
+                    // 2) ganti isi hari yang disimpan saja (siswa yang dihapus dari hari itu ikut hilang)
+                    g.days.forEach(d => {
+                        const r = {};
+                        Object.entries(d.records || {}).forEach(([n, rec]) => { r[n] = window.encodeStatuses(rec && rec.s); });
+                        const dayVal = { jp: parseInt(d.jpCount) || 0, at: d.updatedAt || now, r };
+                        ops.push(b => b.update(ref, new FieldPath('days', d.date), dayVal));
+                    });
+                });
+                await window.commitInChunks(ops);
+                this.invalidate();
             },
             async clearAll() {
                 if (this.isRemote()) {
                     await window.clearCollection(window.ATT_COL);
+                    await window.clearCollection(window.DAY_COL_V2);
                     await window.clearCollection(window.LEGACY_ATT_COL);
                     this.invalidate();
                 }
@@ -846,23 +1039,12 @@
             window.renderAppLayout();
         };
 
+        // Database baru: hanya buat pengaturan awal (kop cetak & JP).
+        // Siswa contoh (dummy) TIDAK dimasukkan ke database asli.
         window.runAutoSetupInjection = async function() {
             const batch = window.db.batch();
-            const configRef = window.db.collection('settings').doc('master_config');
-            batch.set(configRef, window.defaultDatabase.settings);
-            const jpRef = window.db.collection('jpConfig').doc('master_jp');
-            batch.set(jpRef, window.defaultDatabase.jpConfig);
-
-            window.defaultDatabase.students.forEach(std => {
-                const ref = window.db.collection('students').doc(std.studentId);
-                batch.set(ref, std);
-            });
-
-            window.defaultDatabase.calendarEvents.forEach(cal => {
-                const ref = window.db.collection('calendarEvents').doc(cal.eventId);
-                batch.set(ref, cal);
-            });
-
+            batch.set(window.db.collection('settings').doc('master_config'), window.defaultDatabase.settings);
+            batch.set(window.db.collection('jpConfig').doc('master_jp'), window.defaultDatabase.jpConfig);
             await batch.commit();
         };
 
@@ -878,16 +1060,52 @@
             window.dbStore.calendarEvents = calSnap.docs.map(d => d.data());
         };
 
+        // ===== Cache data siswa di perangkat admin =====
+        // Login/refresh admin tidak lagi membaca seluruh koleksi siswa setiap kali (bisa ribuan baca).
+        // Dokumen settings/students_meta menyimpan "versi" data siswa; versi berubah setiap ada
+        // perubahan siswa. Bila versi sama dengan cache di perangkat (dan cache < 24 jam), cukup 1 baca.
+        window.STUDENTS_META_DOC = 'students_meta';
+        window.STUDENTS_CACHE_MAX_AGE = 24 * 60 * 60 * 1000;
+        window.studentsCacheKey = () => 'klikhadir_students_' + (window.firebaseConfig.projectId || 'x');
+        window.readStudentsCache = function() {
+            try { const c = JSON.parse(localStorage.getItem(window.studentsCacheKey()) || 'null'); return c && Array.isArray(c.students) ? c : null; } catch (e) { return null; }
+        };
+        window.writeStudentsCache = function(version, students) {
+            try { localStorage.setItem(window.studentsCacheKey(), JSON.stringify({ version, savedAt: Date.now(), students })); } catch (e) { /* penyimpanan penuh/diblokir: abaikan */ }
+        };
+        window.clearStudentsCache = function() { try { localStorage.removeItem(window.studentsCacheKey()); } catch (e) {} };
+        // Panggil SETIAP KALI data siswa di Firestore berubah (tambah/ubah/hapus/impor/restore/reset)
+        window.studentsChanged = async function() {
+            if (!(window.db && !window.IS_PREVIEW)) return;
+            const version = Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 8);
+            try {
+                await window.db.collection('settings').doc(window.STUDENTS_META_DOC).set({ version, count: (window.dbStore.students || []).length, updatedAt: new Date().toISOString() });
+                window.writeStudentsCache(version, window.dbStore.students || []);
+            } catch (e) {
+                console.warn('Gagal memperbarui versi data siswa:', e);
+                window.clearStudentsCache();
+            }
+        };
+
         // Unduh data master (khusus admin). Data presensi TIDAK diunduh semuanya di sini;
         // presensi dibaca sesuai kebutuhan halaman (per tanggal / per kelas / per rentang).
         window.loadAllDataFromFirebase = async function() {
             window.showLoader('Mengunduh Data dari Firestore...');
             try {
-                const [stSnap] = await Promise.all([
-                    window.db.collection('students').get(),
+                const [metaSnap] = await Promise.all([
+                    window.db.collection('settings').doc(window.STUDENTS_META_DOC).get(),
                     window.loadCommonData()
                 ]);
-                window.dbStore.students = stSnap.docs.map(doc => doc.data());
+                const version = metaSnap.exists ? metaSnap.data().version : null;
+                const cache = window.readStudentsCache();
+                if (version && cache && cache.version === version && (Date.now() - (cache.savedAt || 0)) < window.STUDENTS_CACHE_MAX_AGE) {
+                    window.dbStore.students = cache.students; // tanpa membaca ulang koleksi siswa
+                } else {
+                    const stSnap = await window.db.collection('students').get();
+                    window.dbStore.students = stSnap.docs.map(doc => doc.data());
+                    if (version) window.writeStudentsCache(version, window.dbStore.students);
+                    else await window.studentsChanged(); // pertama kali: buat dokumen versi
+                }
                 window.dbStore.attendanceDays = [];
                 window.attApi.invalidate();
             } finally {
@@ -899,10 +1117,12 @@
         window.checkLegacyAttendance = async function() {
             window.hasLegacyAttendance = false;
             if (!window.attApi.isRemote()) return false;
-            try {
-                const snap = await window.db.collection(window.LEGACY_ATT_COL).limit(1).get();
-                window.hasLegacyAttendance = !snap.empty;
-            } catch (err) { console.warn('Cek data lama gagal:', err); }
+            for (const col of [window.LEGACY_ATT_COL, window.DAY_COL_V2]) {
+                try {
+                    const snap = await window.db.collection(col).limit(1).get();
+                    if (!snap.empty) window.hasLegacyAttendance = true;
+                } catch (err) { console.warn('Cek data lama gagal (' + col + '):', err); }
+            }
             return window.hasLegacyAttendance;
         };
 
@@ -960,6 +1180,46 @@
         };
 
         // Masuk sebagai siswa. Di mode Firebase hanya data milik siswa ini yang diunduh.
+        // Presensi milik satu siswa: hanya dokumen kelasnya (termasuk kelas lama bila pernah pindah)
+        window.loadMyAttendance = async function(student) {
+            const classes = Array.from(new Set([student.kelas].concat(student.kelasLama || []).map(k => String(k || '').trim()).filter(Boolean)));
+            const docs = (await Promise.all(classes.map(k => window.attApi.byRange({ kelas: k })))).flat();
+            window.dbStore.myAttendance = window.extractStudentRecords(docs, student.nisn);
+            window._myAttLoadedAt = Date.now();
+        };
+
+        // Akun siswa: ambil ulang data terbaru dari admin (presensi, Pengaturan JP, hari libur, kelas siswa).
+        // Dibatasi paling cepat tiap ATT_CACHE_TTL agar hemat kuota Firebase, kecuali force = true.
+        window.refreshStudentData = async function(force) {
+            if (!window.currentUser || window.currentUser.role !== 'siswa' || !window.currentUser.data) return;
+            if (!force && window._myAttLoadedAt && Date.now() - window._myAttLoadedAt < window.ATT_CACHE_TTL) return;
+            if (window._studentRefreshing) return window._studentRefreshing;
+            window._studentRefreshing = (async () => {
+                try {
+                    let student = window.currentUser.data;
+                    if (window.isFirebaseMode()) {
+                        const [snap] = await Promise.all([
+                            window.db.collection('students').where('nisn', '==', student.nisn).limit(1).get(),
+                            window.loadCommonData()
+                        ]);
+                        if (!snap.empty) {
+                            student = snap.docs[0].data();
+                            window.dbStore.students = [student];
+                            window.currentUser = { role: 'siswa', name: student.nama, data: student };
+                            sessionStorage.setItem('presensi_user', JSON.stringify(window.currentUser));
+                        }
+                        window.attApi.invalidate();
+                    }
+                    await window.loadMyAttendance(student);
+                } catch (err) {
+                    console.warn('Gagal memperbarui data siswa:', err);
+                } finally {
+                    window._studentRefreshing = null;
+                }
+            })();
+            return window._studentRefreshing;
+        };
+
         window.enterAsStudent = async function(nisn, silent) {
             nisn = String(nisn || '').trim();
             if (!nisn) return false;
@@ -979,12 +1239,7 @@
                 } else {
                     student = (window.dbStore.students || []).find(s => s.nisn === nisn) || null;
                 }
-                if (student) {
-                    // Hanya dokumen presensi kelas siswa ini (termasuk kelas lamanya bila pernah pindah)
-                    const classes = Array.from(new Set([student.kelas].concat(student.kelasLama || []).map(k => String(k || '').trim()).filter(Boolean)));
-                    const docs = (await Promise.all(classes.map(k => window.attApi.byRange({ kelas: k })))).flat();
-                    window.dbStore.myAttendance = window.extractStudentRecords(docs, nisn);
-                }
+                if (student) await window.loadMyAttendance(student);
             } catch (err) {
                 window.hideLoader();
                 if (!silent) window.showAlert('auth-alert', 'Gagal memeriksa data: ' + err.message);
@@ -1136,7 +1391,7 @@
         window.populateClassPickers = function() {
             const classesSet = new Set();
             (window.dbStore.students || []).forEach(s => { if (s.kelas) classesSet.add(s.kelas.trim()); });
-            const sortedClasses = Array.from(classesSet).sort();
+            const sortedClasses = Array.from(classesSet).sort((a, b) => a.localeCompare(b, 'id', { numeric: true }));
             const pickers = ['input-class-picker', 'filter-siswa-kelas', 'rekap-filter-kelas'];
             pickers.forEach(id => {
                 const el = document.getElementById(id);
@@ -1153,12 +1408,217 @@
             });
         };
 
-        window.setDashboardToday = function() {
-            const datePicker = document.getElementById('dashboard-date-picker');
-            if (datePicker) {
-                datePicker.value = window.todayLocal();
-                window.renderDashboardView();
+        // ===== Dashboard: rentang tanggal =====
+        window.dashboardPresetRange = function(preset) {
+            const today = window.todayLocal();
+            if (preset === 'today') return [today, today];
+            if (preset === 'month') return [today.slice(0, 8) + '01', today];
+            const d = window.parseLocalDate(today);
+            d.setDate(d.getDate() - ((d.getDay() + 6) % 7)); // Senin minggu ini
+            const p2 = n => String(n).padStart(2, '0');
+            return [`${d.getFullYear()}-${p2(d.getMonth() + 1)}-${p2(d.getDate())}`, today];
+        };
+        window.setDashboardRange = function(preset) {
+            const [a, b] = window.dashboardPresetRange(preset);
+            document.getElementById('dashboard-date-start').value = a;
+            document.getElementById('dashboard-date-picker').value = b;
+            window.renderDashboardView();
+        };
+        window.setDashboardToday = function() { window.setDashboardRange('today'); };
+        window.onDashboardRangeChange = function(which) {
+            const st = document.getElementById('dashboard-date-start'), en = document.getElementById('dashboard-date-picker');
+            if (st.value && en.value && st.value > en.value) { if (which === 'start') en.value = st.value; else st.value = en.value; }
+            window.renderDashboardView();
+        };
+        window.markDashboardPreset = function() {
+            const st = document.getElementById('dashboard-date-start')?.value, en = document.getElementById('dashboard-date-picker')?.value;
+            document.querySelectorAll('.dash-preset').forEach(btn => {
+                const [a, b] = window.dashboardPresetRange(btn.dataset.preset);
+                const on = a === st && b === en;
+                btn.className = `dash-preset flex-1 px-2.5 py-1 rounded-lg text-[11px] font-bold transition-colors ${on ? 'bg-blue-600 text-white shadow-sm' : 'bg-white text-slate-600 border border-slate-200 hover:bg-slate-100'}`;
+            });
+        };
+
+        // ===== Dashboard: grafik ringkasan kehadiran =====
+        // Warna status sama dengan seluruh aplikasi (Hadir hijau, Izin kuning, Sakit biru, Alpa merah)
+        window.STATUS_HEX = { Hadir: '#10b981', Izin: '#f59e0b', Sakit: '#0ea5e9', Alpa: '#e11d48' };
+        window.renderDashboardCharts = function(docs, effDays, periodStart, effEnd) {
+            const esc = window.esc, HEX = window.STATUS_HEX, ST = ['Hadir', 'Izin', 'Sakit', 'Alpa'];
+            const effMap = new Map(effDays.map(e => [e.date, e]));
+            const zero = () => ({ Hadir: 0, Izin: 0, Sakit: 0, Alpa: 0 });
+            const tot = zero(), perDay = new Map(), perClass = new Map(), perStudent = new Map(), byStudent = new Map();
+            const studentsByNisn = new Map((window.dbStore.students || []).map(st => [st.nisn, st]));
+            const classes = Array.from(new Set((window.dbStore.students || []).map(st => String(st.kelas || '').trim()).filter(Boolean))).sort((a, b) => a.localeCompare(b, 'id', { numeric: true }));
+            classes.forEach(c => perClass.set(c, { ...zero(), sesi: 0 }));
+            const seen = new Set();
+            docs.forEach(d => {
+                const ed = effMap.get(d.date);
+                if (!ed || !d || seen.has(d.id)) return;
+                seen.add(d.id);
+                const cls = String(d.kelas || '').trim();
+                if (!perClass.has(cls)) perClass.set(cls, { ...zero(), sesi: 0 });
+                perClass.get(cls).sesi++;
+                if (!perDay.has(d.date)) perDay.set(d.date, zero());
+                Object.entries(d.records || {}).forEach(([n, r]) => {
+                    const list = (r && Array.isArray(r.s) ? r.s : []).slice(0, ed.jp).filter(st => ST.includes(st));
+                    if (!list.length) return;
+                    let ps = perStudent.get(n);
+                    if (!ps) { const sd = studentsByNisn.get(n); ps = { nisn: n, nama: sd?.nama || r.nama || n, kelas: sd?.kelas || cls, ...zero() }; perStudent.set(n, ps); }
+                    let bm = byStudent.get(n); if (!bm) { bm = new Map(); byStudent.set(n, bm); }
+                    bm.set(d.date, list);
+                    list.forEach(st => { tot[st]++; perDay.get(d.date)[st]++; perClass.get(cls)[st]++; ps[st]++; });
+                });
+            });
+            // Konteks untuk modal rincian siswa (klik nama), satuan JP
+            window._rekapDetail = { byStudent, effDays, periodStart, periodEnd: effEnd, perHari: false };
+
+            const total = ST.reduce((a, k) => a + tot[k], 0);
+            const pct = (v, t) => t > 0 ? Math.round(v / t * 1000) / 10 : 0;
+            const fmt = v => String(v).replace('.', ',');
+
+            // Kartu statistik
+            const totalSesi = classes.length * effDays.length;
+            const sesiIsi = classes.reduce((a, c) => a + Math.min(perClass.get(c).sesi, effDays.length), 0);
+            const set = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = v; };
+            set('stat-avg-hadir', total ? `${fmt(pct(tot.Hadir, total))}%` : '–');
+            set('stat-avg-hadir-note', total ? `${tot.Hadir.toLocaleString('id-ID')} dari ${total.toLocaleString('id-ID')} JP terisi` : 'Belum ada presensi pada periode ini');
+            set('stat-hari-efektif', effDays.length);
+            set('stat-hari-efektif-note', `${effDays.reduce((a, e) => a + e.jp, 0)} JP terjadwal per kelas`);
+            set('stat-kelengkapan', totalSesi ? `${Math.round(sesiIsi / totalSesi * 100)}%` : '–');
+            set('stat-kelengkapan-note', totalSesi ? `${sesiIsi} dari ${totalSesi} sesi kelas sudah diisi` : 'Belum ada sesi pada periode ini');
+
+            // 1) Donat komposisi
+            set('chart-komposisi-sub', `${window.formatDateRangeId(periodStart, effEnd)} · dalam JP`);
+            const donutEl = document.getElementById('chart-komposisi');
+            if (donutEl) donutEl.innerHTML = window.donutHtml(tot);
+
+            // 2) Tren ketidakhadiran harian (batang bertumpuk Izin/Sakit/Alpa, % dari JP terisi hari itu)
+            const trenEl = document.getElementById('chart-tren');
+            if (trenEl) {
+                if (!effDays.length) trenEl.innerHTML = `<p class="text-xs text-slate-400 italic text-center py-10">Tidak ada hari efektif pada periode ini.</p>`;
+                else {
+                    const rows = effDays.map(ed => { const c = perDay.get(ed.date); const t = c ? ST.reduce((a, k) => a + c[k], 0) : 0; return { ed, c, t, abs: t ? (c.Izin + c.Sakit + c.Alpa) / t * 100 : 0 }; });
+                    const maxAbs = Math.max(5, ...rows.map(r => r.abs));
+                    const top = Math.ceil(maxAbs / 10) * 10;
+                    const step = rows.length > 25 ? Math.ceil(rows.length / 12) : 1;
+                    const bars = rows.map((r, idx) => {
+                        const label = `${r.ed.dayName}, ${window.formatDateId(r.ed.date)}`;
+                        if (!r.t) return `<div class="flex-1 min-w-[6px] flex flex-col justify-end items-center h-full" title="${esc(label)}: belum ada presensi"><div class="w-full max-w-[22px] h-1.5 rounded-sm border border-dashed border-slate-300"></div></div>`;
+                        const seg = k => r.c[k] ? `<div style="height:${r.c[k] / r.t * 100 / top * 100}%;background:${HEX[k]}" class="w-full"></div>` : '';
+                        const tip = `${label}\nHadir ${fmt(pct(r.c.Hadir, r.t))}% · Izin ${r.c.Izin} · Sakit ${r.c.Sakit} · Alpa ${r.c.Alpa} JP`;
+                        return `<div class="flex-1 min-w-[6px] flex flex-col justify-end items-center h-full cursor-default" title="${esc(tip)}"><div class="w-full max-w-[22px] flex flex-col-reverse rounded-t overflow-hidden gap-px" style="height:100%">${seg('Izin')}${seg('Sakit')}${seg('Alpa')}</div></div>`;
+                    }).join('');
+                    const xl = rows.map((r, idx) => `<div class="flex-1 min-w-[6px] text-center text-[9px] font-bold text-slate-400 tabular-nums">${idx % step === 0 ? Number(r.ed.date.slice(8, 10)) : ''}</div>`).join('');
+                    trenEl.innerHTML = `<div class="flex gap-2">
+                        <div class="flex flex-col justify-between text-[9px] font-bold text-slate-400 tabular-nums h-40 text-right pb-0.5"><span>${top}%</span><span>${top / 2}%</span><span>0%</span></div>
+                        <div class="flex-1 min-w-0">
+                            <div class="relative h-40 border-b border-slate-300"><div class="absolute inset-x-0 top-0 border-t border-dashed border-slate-200"></div><div class="absolute inset-x-0 top-1/2 border-t border-dashed border-slate-200"></div>
+                                <div class="absolute inset-0 flex items-end gap-[3px]">${bars}</div></div>
+                            <div class="flex gap-[3px] mt-1">${xl}</div>
+                        </div></div>
+                        <div class="flex flex-wrap gap-x-4 gap-y-1 mt-3 text-[11px] font-semibold text-slate-600">${['Izin', 'Sakit', 'Alpa'].map(k => `<span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-sm" style="background:${HEX[k]}"></span>${k}</span>`).join('')}<span class="flex items-center gap-1.5"><span class="w-2.5 h-1.5 rounded-sm border border-dashed border-slate-400"></span>Belum diisi</span></div>`;
+                }
             }
+
+            // 3) Per kelas: batang 100% bertumpuk, urut % hadir terendah
+            const kelasEl = document.getElementById('chart-kelas');
+            if (kelasEl) {
+                const list = Array.from(perClass.entries()).map(([c, v]) => { const t = ST.reduce((a, k) => a + v[k], 0); return { c, v, t, h: t ? v.Hadir / t * 100 : null }; })
+                    .sort((a, b) => (a.h ?? 101) - (b.h ?? 101) || a.c.localeCompare(b.c, 'id', { numeric: true }));
+                kelasEl.innerHTML = !list.length ? `<p class="text-xs text-slate-400 italic text-center py-6">Belum ada kelas.</p>` : list.map(r => `
+                    <button type="button" data-kelas="${esc(r.c)}" onclick="window.openRekapKelas(this.dataset.kelas)" class="w-full grid grid-cols-[minmax(0,7rem)_minmax(0,1fr)_auto] items-center gap-3 text-left hover:bg-slate-50 rounded-lg px-1 py-0.5" title="${esc(r.c)}: ${r.t ? ST.map(k => `${k} ${r.v[k]}`).join(' · ') + ' JP' : 'belum ada presensi'}">
+                        <span class="text-xs font-bold text-blue-700 truncate">${esc(r.c)}</span>
+                        <span class="flex h-3 rounded-full overflow-hidden bg-slate-100 gap-[2px]">${r.t ? ST.map(k => r.v[k] ? `<span style="width:${r.v[k] / r.t * 100}%;background:${HEX[k]}"></span>` : '').join('') : ''}</span>
+                        <span class="text-right leading-tight"><span class="block text-xs font-black text-slate-800 tabular-nums">${r.h === null ? '–' : fmt(Math.round(r.h * 10) / 10) + '%'}</span><span class="block text-[9px] font-semibold text-slate-400 whitespace-nowrap">${Math.min(r.v.sesi, effDays.length)}/${effDays.length} sesi</span></span>
+                    </button>`).join('') + `<div class="flex flex-wrap gap-x-4 gap-y-1 pt-2 text-[11px] font-semibold text-slate-600">${ST.map(k => `<span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-sm" style="background:${HEX[k]}"></span>${k}</span>`).join('')}</div>`;
+            }
+
+            // 4) Siswa paling sering tidak hadir
+            const siswaEl = document.getElementById('chart-siswa');
+            if (siswaEl) {
+                const top = Array.from(perStudent.values()).map(p => ({ ...p, abs: p.Izin + p.Sakit + p.Alpa }))
+                    .filter(p => p.abs > 0).sort((a, b) => b.abs - a.abs || b.Alpa - a.Alpa).slice(0, 8);
+                const mx = top.length ? top[0].abs : 1;
+                siswaEl.innerHTML = !top.length ? `<p class="text-xs text-emerald-600 font-semibold text-center py-6"><i class="fa-solid fa-circle-check mr-1"></i>Tidak ada siswa yang tidak hadir pada periode ini.</p>` : top.map(p => `
+                    <div class="grid grid-cols-[minmax(0,1fr)_auto] gap-x-3 items-center">
+                        <button type="button" data-nisn="${esc(p.nisn)}" onclick="window.openRekapDetail(this.dataset.nisn)" class="text-left min-w-0"><span class="block text-xs font-bold text-blue-700 hover:underline truncate">${esc(p.nama)}</span><span class="block text-[10px] text-slate-400 font-semibold">${esc(p.kelas)}</span></button>
+                        <span class="text-[10px] font-bold text-slate-600 tabular-nums whitespace-nowrap">${p.Izin ? `I ${p.Izin} · ` : ''}${p.Sakit ? `S ${p.Sakit} · ` : ''}A ${p.Alpa}</span>
+                        <span class="col-span-2 flex h-1.5 rounded-full overflow-hidden mt-1 gap-[2px]" style="width:${p.abs / mx * 100}%">${['Izin', 'Sakit', 'Alpa'].map(k => p[k] ? `<span style="width:${p[k] / p.abs * 100}%;background:${HEX[k]}"></span>` : '').join('')}</span>
+                    </div>`).join('') + `<p class="text-[10px] text-slate-400 pt-1">Dalam JP · I = Izin, S = Sakit, A = Alpa</p>`;
+            }
+        };
+        window.donutHtml = function(tot) {
+            const HEX = window.STATUS_HEX, ST = ['Hadir', 'Izin', 'Sakit', 'Alpa'];
+            const total = ST.reduce((a, k) => a + tot[k], 0);
+            if (!total) return `<p class="text-xs text-slate-400 italic text-center py-10">Belum ada data presensi pada periode ini.</p>`;
+            const pct = v => String(Math.round(v / total * 1000) / 10).replace('.', ',');
+            const R = 54, C = 2 * Math.PI * R, gap = 2; let off = 0;
+            const segs = ST.filter(k => tot[k] > 0).map(k => {
+                const len = tot[k] / total * C;
+                const dash = Math.max(len - (len > gap * 2 ? gap : 0), 0.5);
+                const seg = `<circle cx="70" cy="70" r="${R}" fill="none" stroke="${HEX[k]}" stroke-width="20" stroke-dasharray="${dash} ${C - dash}" stroke-dashoffset="${-off}" transform="rotate(-90 70 70)"><title>${k}: ${tot[k]} JP (${pct(tot[k])}%)</title></circle>`;
+                off += len; return seg;
+            }).join('');
+            return `<div class="flex items-center gap-5 flex-wrap justify-center">
+                <svg viewBox="0 0 140 140" class="w-36 h-36 shrink-0" role="img" aria-label="Komposisi kehadiran">${segs}
+                    <text x="70" y="68" text-anchor="middle" class="fill-slate-800" style="font-size:22px;font-weight:900">${pct(tot.Hadir)}%</text>
+                    <text x="70" y="86" text-anchor="middle" class="fill-slate-500" style="font-size:10px;font-weight:700">hadir</text></svg>
+                <div class="space-y-1.5 min-w-[150px] flex-1">${ST.map(k => `<div class="flex items-center gap-2 text-xs"><span class="w-2.5 h-2.5 rounded-full shrink-0" style="background:${HEX[k]}"></span><span class="font-bold text-slate-700 flex-1">${k}</span><span class="font-bold text-slate-800 tabular-nums">${tot[k].toLocaleString('id-ID')} JP</span><span class="text-slate-500 tabular-nums w-12 text-right">${pct(tot[k])}%</span></div>`).join('')}</div>
+            </div>`;
+        };
+
+        // Dashboard siswa: ringkasan data siswa itu sendiri pada rentang tanggal terpilih
+        window.renderStudentDashboard = function(start, end) {
+            const esc = window.esc, HEX = window.STATUS_HEX, ST = ['Hadir', 'Izin', 'Sakit', 'Alpa'];
+            const me = window.currentUser.data, nisn = me.nisn, today = window.todayLocal();
+            document.getElementById('student-dash-name').textContent = window.currentUser.name;
+            document.getElementById('student-dash-nisn').textContent = `NISN: ${nisn} | KELAS: ${me.kelas}`;
+            const effEnd = end < today ? end : today;
+            const effDays = start <= effEnd ? window.listEffectiveDays(start, effEnd) : [];
+            const bm = new Map();
+            (window.dbStore.myAttendance || []).forEach(r => {
+                if (!r.date || !Array.isArray(r.s)) return;
+                const prev = bm.get(r.date);
+                if (!prev || r.s.length > prev.length) bm.set(r.date, r.s);
+            });
+            window._rekapDetail = { byStudent: new Map([[nisn, bm]]), effDays, periodStart: start, periodEnd: effEnd, perHari: true };
+            const tj = { Hadir: 0, Izin: 0, Sakit: 0, Alpa: 0 }, th = { Hadir: 0, Izin: 0, Sakit: 0, Alpa: 0, Kosong: 0 };
+            const cells = effDays.map(ed => {
+                const list = (bm.get(ed.date) || []).slice(0, ed.jp).filter(st => ST.includes(st));
+                list.forEach(st => tj[st]++);
+                const status = list.length ? window.dayStatusOf(list) : 'Kosong';
+                th[status]++;
+                const absent = list.filter(st => st !== 'Hadir').length;
+                return { ed, list, status, partial: absent > 0 && absent < list.length };
+            });
+            const total = ST.reduce((a, k) => a + tj[k], 0);
+            document.getElementById('student-dash-percent').textContent = total ? `${String(Math.round(tj.Hadir / total * 1000) / 10).replace('.', ',')}%` : '–';
+            document.getElementById('student-dash-percent-note').textContent = `${window.formatDateRangeId(start, effEnd)}`;
+            [['hadir', 'Hadir'], ['izin', 'Izin'], ['sakit', 'Sakit'], ['alpa', 'Alpa']].forEach(([id, k]) => {
+                document.getElementById('student-stat-' + id).textContent = tj[k];
+                document.getElementById('student-stat-' + id + '-hari').textContent = `${th[k]} hari`;
+            });
+            document.getElementById('student-chart-sub').textContent = `${window.formatDateRangeId(start, effEnd)} · ${effDays.length} hari efektif${th.Kosong ? ` · ${th.Kosong} hari belum diisi guru` : ''}`;
+            document.getElementById('student-chart-komposisi').innerHTML = window.donutHtml(tj);
+            // Kalender: dikelompokkan per minggu (Senin–Jumat/Sabtu sesuai hari ber-JP)
+            const kal = document.getElementById('student-chart-kalender');
+            if (!effDays.length) { kal.innerHTML = `<p class="text-xs text-slate-400 italic text-center py-10">Tidak ada hari efektif pada periode ini.</p>`; return; }
+            const color = { Hadir: HEX.Hadir, Izin: HEX.Izin, Sakit: HEX.Sakit, Alpa: HEX.Alpa };
+            kal.innerHTML = `<div class="grid gap-1.5" style="grid-template-columns:repeat(auto-fill,minmax(34px,1fr))">${cells.map(c => {
+                const tip = `${c.ed.dayName}, ${window.formatDateId(c.ed.date)}: ${c.status === 'Kosong' ? 'belum diisi' : c.status}${c.list.length ? ' (' + ST.filter(k => c.list.includes(k)).map(k => `${k} ${c.list.filter(x => x === k).length} JP`).join(', ') + ')' : ''}`;
+                const bg = c.status === 'Kosong' ? '' : `background:${color[c.status]}`;
+                return `<div title="${esc(tip)}" class="relative aspect-square rounded-lg flex flex-col items-center justify-center leading-none ${c.status === 'Kosong' ? 'border border-dashed border-slate-300 text-slate-400' : 'text-white'}" style="${bg}"><span class="text-[8px] font-bold opacity-80">${c.ed.dayName.slice(0, 3)}</span><span class="text-xs font-black">${Number(c.ed.date.slice(8, 10))}</span>${c.partial ? '<span class="absolute top-1 right-1 w-1.5 h-1.5 rounded-full bg-white"></span>' : ''}</div>`;
+            }).join('')}</div>
+            <div class="flex flex-wrap gap-x-4 gap-y-1 mt-3 text-[11px] font-semibold text-slate-600">${ST.map(k => `<span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-sm" style="background:${HEX[k]}"></span>${k} (${th[k]})</span>`).join('')}<span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-sm border border-dashed border-slate-400"></span>Belum diisi (${th.Kosong})</span></div>`;
+        };
+
+        window.openRekapKelas = function(kelas) {
+            window.rekapDefaultsSet = true;
+            const sel = document.getElementById('rekap-filter-kelas'); if (sel) sel.value = kelas;
+            const st = document.getElementById('rekap-filter-date-start'), en = document.getElementById('rekap-filter-date-end');
+            if (st) st.value = document.getElementById('dashboard-date-start').value;
+            if (en) en.value = document.getElementById('dashboard-date-picker').value;
+            window.navigateTo('rekap-laporan');
         };
 
         window.renderAppLayout = function() {
@@ -1221,16 +1681,19 @@
 
         window._dashToken = 0;
         window.renderDashboardView = async function() {
+            if (window.currentUser && window.currentUser.role === 'siswa') await window.refreshStudentData();
             const datePicker = document.getElementById('dashboard-date-picker');
-            if (!datePicker) return;
+            const startPicker = document.getElementById('dashboard-date-start');
+            if (!datePicker || !startPicker) return;
             if (!datePicker.value) datePicker.value = window.todayLocal();
+            if (!startPicker.value) startPicker.value = datePicker.value.slice(0, 8) + '01';
+            if (startPicker.value > datePicker.value) { const t = startPicker.value; startPicker.value = datePicker.value; datePicker.value = t; }
             const selectedDate = datePicker.value;
-            const dateObj = window.parseLocalDate(selectedDate);
-            const options = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
-            const dateFormatted = isNaN(dateObj.getTime()) ? selectedDate : dateObj.toLocaleDateString('id-ID', options);
+            const rangeStart = startPicker.value;
+            window.markDashboardPreset();
 
             const displayEl = document.getElementById('current-date-display');
-            if (displayEl) displayEl.textContent = `Tanggal Dipilih: ${dateFormatted}`;
+            if (displayEl) displayEl.textContent = `Periode: ${window.formatDateRangeId(rangeStart, selectedDate)}`;
 
             const role = window.currentUser ? window.currentUser.role : 'admin';
             const adminWidget = document.getElementById('admin-attendance-status-widget');
@@ -1240,6 +1703,7 @@
 
             if (role === 'admin') {
                 if (adminWidget) adminWidget.classList.remove('hidden');
+                document.getElementById('admin-charts-widget')?.classList.remove('hidden');
                 if (studentWidget) studentWidget.classList.add('hidden');
                 if (standardStats) standardStats.classList.remove('hidden'); 
                 if (dateControls) dateControls.classList.remove('hidden');
@@ -1249,17 +1713,18 @@
                 const statSiswa = document.getElementById('stat-total-siswa');
                 if (statSiswa) statSiswa.textContent = totalStudents;
 
-                // Periode pemantauan: awal bulan tanggal terpilih s/d tanggal terpilih
-                const periodStart = selectedDate.slice(0, 8) + '01';
+                // Periode pemantauan = rentang tanggal yang dipilih; hari setelah hari ini tidak dihitung
+                const periodStart = rangeStart;
                 const periodEnd = selectedDate;
                 const today = window.todayLocal();
+                const effEnd = periodEnd < today ? periodEnd : today;
 
-                // Satu query rentang tanggal: dipakai untuk % hadir & daftar sesi yang belum diisi
+                // Satu query rentang tanggal (1 dokumen per kelas per bulan): dipakai grafik & sesi belum diisi
                 const token = ++window._dashToken;
                 let periodDocs = [];
                 try {
                     periodDocs = window.attApi.isRemote()
-                        ? await window.withLoader('Memuat status presensi...', () => window.attApi.byRange({ start: periodStart, end: periodEnd }))
+                        ? await window.withLoader('Memuat ringkasan presensi...', () => window.attApi.byRange({ start: periodStart, end: periodEnd }))
                         : await window.attApi.byRange({ start: periodStart, end: periodEnd });
                 } catch (err) {
                     console.error(err);
@@ -1267,30 +1732,9 @@
                 }
                 if (token !== window._dashToken) return; // ada render yang lebih baru
 
-                // KALKULASI PERSENTASE KEHADIRAN SISWA (tanggal terpilih)
-                let sHadir = 0, sTotalJP = 0;
-                periodDocs.filter(d => d.date === selectedDate).forEach(d => {
-                    const sum = window.summarizeRecords(d.records);
-                    sHadir += sum.Hadir;
-                    sTotalJP += sum.total;
-                });
-                const sPct = sTotalJP > 0 ? Math.round((sHadir / sTotalJP) * 100) : 0;
-                const elSPct = document.getElementById('stat-avg-hadir');
-                if (elSPct) elSPct.textContent = `${sPct}%`;
-
-                // Hari efektif dalam periode (ada JP, bukan hari libur, tidak melewati hari ini)
-                const daysNames = ['Minggu', 'Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu'];
-                const effectiveDays = [];
-                const cur = window.parseLocalDate(periodStart);
-                const endDt = window.parseLocalDate(periodEnd);
-                const p2 = n => String(n).padStart(2, '0');
-                while (!isNaN(cur.getTime()) && cur <= endDt) {
-                    const ds = `${cur.getFullYear()}-${p2(cur.getMonth() + 1)}-${p2(cur.getDate())}`;
-                    const dayName = daysNames[cur.getDay()];
-                    const jp = window.getJpForDay(dayName);
-                    if (ds <= today && jp > 0 && !window.isNonEffectiveDay(ds)) effectiveDays.push({ date: ds, dayName, jp });
-                    cur.setDate(cur.getDate() + 1);
-                }
+                // Hari efektif = JP > 0 di Pengaturan JP, bukan hari libur, tidak melewati hari ini
+                const effectiveDays = periodStart <= effEnd ? window.listEffectiveDays(periodStart, effEnd) : [];
+                window.renderDashboardCharts(periodDocs, effectiveDays, periodStart, effEnd);
 
                 // Admin Class Check Status
                 const statusDateEl = document.getElementById('status-widget-date');
@@ -1309,14 +1753,19 @@
                     if (missing.length === 0) kSudah.push(cls);
                     else { kBelum.push(cls); window.dashUnfilled[cls] = missing; }
                 });
+                if (effectiveDays.length === 0) kSudah.length = 0; // tidak ada sesi untuk dinilai
 
-                if (document.getElementById('status-widget-summary')) document.getElementById('status-widget-summary').textContent = `${kSudah.length} dari ${allClasses.length} Kelas Lengkap`;
+                if (document.getElementById('status-widget-summary')) document.getElementById('status-widget-summary').textContent = effectiveDays.length === 0
+                    ? 'Belum ada hari efektif'
+                    : `${kSudah.length} dari ${allClasses.length} Kelas Lengkap`;
                 if (document.getElementById('count-kelas-sudah')) document.getElementById('count-kelas-sudah').textContent = kSudah.length;
                 if (document.getElementById('count-kelas-belum')) document.getElementById('count-kelas-belum').textContent = kBelum.length;
 
                 const listKSudahEl = document.getElementById('list-kelas-sudah');
                 if (listKSudahEl) {
-                    listKSudahEl.innerHTML = kSudah.length > 0
+                    listKSudahEl.innerHTML = effectiveDays.length === 0
+                        ? `<span class="text-xs text-slate-400 font-medium italic">Belum ada hari efektif yang terlewati pada periode ini.</span>`
+                        : kSudah.length > 0
                         ? kSudah.map(c => `<span class="px-2.5 py-1 bg-emerald-100 text-emerald-800 rounded-lg font-bold text-[10px] shadow-sm">${window.esc(c)}</span>`).join('')
                         : `<span class="text-xs text-slate-400 font-medium italic">Belum ada kelas yang lengkap.</span>`;
                 }
@@ -1330,32 +1779,12 @@
 
             } else if (role === 'siswa') {
                 if (adminWidget) adminWidget.classList.add('hidden');
+                document.getElementById('admin-charts-widget')?.classList.add('hidden');
                 if (studentWidget) studentWidget.classList.remove('hidden');
                 if (standardStats) standardStats.classList.add('hidden');
-                if (dateControls) dateControls.classList.add('hidden');
-                if (displayEl) displayEl.classList.add('hidden');
-                
-                if (window.currentUser.data) {
-                    const nisn = window.currentUser.data.nisn;
-                    document.getElementById('student-dash-name').textContent = window.currentUser.name;
-                    document.getElementById('student-dash-nisn').textContent = `NISN: ${nisn} | KELAS: ${window.currentUser.data.kelas}`;
-                    
-                    let h = 0, i = 0, s = 0, a = 0;
-                    (window.dbStore.myAttendance || []).forEach(rec => (rec.s || []).forEach(st => {
-                        if (st === 'Hadir') h++;
-                        else if (st === 'Izin') i++;
-                        else if (st === 'Sakit') s++;
-                        else if (st === 'Alpa') a++;
-                    }));
-                    const total = h + i + s + a;
-                    const pct = total > 0 ? Math.round((h / total) * 100) : 0;
-                    
-                    document.getElementById('student-dash-percent').textContent = `${pct}%`;
-                    document.getElementById('student-stat-hadir').textContent = h;
-                    document.getElementById('student-stat-izin').textContent = i;
-                    document.getElementById('student-stat-sakit').textContent = s;
-                    document.getElementById('student-stat-alpa').textContent = a;
-                }
+                if (dateControls) dateControls.classList.remove('hidden');
+                if (displayEl) displayEl.classList.remove('hidden');
+                if (window.currentUser.data) window.renderStudentDashboard(rangeStart, selectedDate);
             }
         };
 
@@ -1400,9 +1829,38 @@
             return parseInt(jpData[dayName]) || 0;
         };
 
+        // Daftar hari efektif (JP > 0 di Pengaturan JP & bukan hari libur di menu Hari Efektif)
+        window.listEffectiveDays = function(start, end) {
+            const names = ['Minggu', 'Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu'];
+            const out = [];
+            if (!start || !end || start > end) return out;
+            const cur = window.parseLocalDate(start), endDt = window.parseLocalDate(end);
+            const p2 = n => String(n).padStart(2, '0');
+            while (!isNaN(cur.getTime()) && cur <= endDt) {
+                const ds = `${cur.getFullYear()}-${p2(cur.getMonth() + 1)}-${p2(cur.getDate())}`;
+                const dayName = names[cur.getDay()];
+                const jp = window.getJpForDay(dayName);
+                if (jp > 0 && !window.isNonEffectiveDay(ds)) out.push({ date: ds, dayName, jp });
+                cur.setDate(cur.getDate() + 1);
+            }
+            return out;
+        };
+
+        // Hari libur bisa berupa rentang: tanggal (mulai) s/d tanggalSelesai (data lama tanpa tanggalSelesai = 1 hari)
+        window.calendarEnd = ev => (ev.tanggalSelesai && ev.tanggalSelesai >= ev.tanggal) ? ev.tanggalSelesai : ev.tanggal;
+        window.getHolidayEvents = function(dateStr) {
+            return (window.dbStore.calendarEvents || []).filter(ev => ev.tanggal && dateStr >= ev.tanggal && dateStr <= window.calendarEnd(ev));
+        };
         window.isNonEffectiveDay = function(dateStr) {
-            const events = window.dbStore.calendarEvents || [];
-            return events.some(ev => ev.tanggal === dateStr);
+            return window.getHolidayEvents(dateStr).length > 0;
+        };
+        window.countDays = function(start, end) {
+            const a = window.parseLocalDate(start), b = window.parseLocalDate(end);
+            return Math.round((b - a) / 86400000) + 1;
+        };
+        window.formatDateRangeId = function(start, end) {
+            if (!end || end === start) return window.formatDateId(start);
+            return `${window.formatDateId(start)} – ${window.formatDateId(end)}`;
         };
 
         window.getStudentStatusClass = function(status) {
@@ -1415,8 +1873,10 @@
             }
         };
 
+        window.UNFILLED_CLASS = 'bg-slate-200 text-slate-500 ring-1 ring-dashed ring-slate-300';
         window.updateStudentStatusStyle = function(selectEl) {
             if (!selectEl) return;
+            selectEl.removeAttribute('data-unfilled'); selectEl.removeAttribute('title');
             const status = selectEl.value;
             selectEl.className = `px-2.5 py-1.5 rounded-xl text-xs font-bold cursor-pointer appearance-none border-0 shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-400 transition-all text-center inline-block ${window.getStudentStatusClass(status)}`;
         };
@@ -1460,10 +1920,14 @@
             }
             const daysNames = ['Minggu', 'Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu'];
             const dayName = daysNames[dt.getDay()];
-            const maxJP = window.getJpForDay(dayName);
+            let maxJP = window.getJpForDay(dayName);
 
-            if (window.isNonEffectiveDay(dateStr) || maxJP === 0) {
-                container.innerHTML = `<div class="p-8 text-center text-rose-600 bg-rose-50 rounded-2xl border border-rose-200 shadow-sm"><i class="fa-solid fa-lock text-3xl mb-2"></i><h4 class="text-sm font-extrabold">Hari Libur / Tidak Efektif</h4><p class="text-xs text-rose-700 mt-1">Tanggal ${esc(dateStr)} (${dayName}) diatur sebagai hari libur / tidak ada kegiatan belajar.</p></div>`;
+            const holidays = window.getHolidayEvents(dateStr);
+            if (holidays.length || maxJP === 0) {
+                const reasons = holidays.length
+                    ? holidays.map(ev => `<div class="mt-3 inline-block text-left px-4 py-2.5 rounded-xl bg-white border border-rose-200"><p class="text-sm font-extrabold text-rose-700">${esc(ev.namaKeterangan || 'Libur')}</p><p class="text-[11px] text-rose-600 font-semibold">${esc(window.formatDateRangeId(ev.tanggal, window.calendarEnd(ev)))}${window.calendarEnd(ev) !== ev.tanggal ? ' · ' + window.countDays(ev.tanggal, window.calendarEnd(ev)) + ' hari' : ''}</p></div>`).join('<br>')
+                    : `<p class="text-xs text-rose-700 mt-2">Hari ${esc(dayName)} diatur <b>0 JP</b> di Pengaturan JP (tidak ada kegiatan belajar).</p>`;
+                container.innerHTML = `<div class="p-8 text-center text-rose-600 bg-rose-50 rounded-2xl border border-rose-200 shadow-sm"><i class="fa-solid fa-lock text-3xl mb-2"></i><h4 class="text-sm font-extrabold">Hari Libur / Tidak Efektif</h4><p class="text-xs text-rose-700 mt-1">${esc(dayName)}, ${esc(window.formatDateId(dateStr))}</p>${reasons}<p class="text-[11px] text-rose-500 mt-3">Presensi tidak perlu diisi dan hari ini tidak dihitung dalam rekap.</p></div>`;
                 return;
             }
 
@@ -1488,6 +1952,14 @@
             }
             if (token !== window._sheetToken) return; // pilihan tanggal/kelas sudah berubah
 
+            // Bila tanggal ini sudah pernah diisi, jumlah kolom JP mengikuti data tersimpan
+            // (agar data tidak terpotong bila Pengaturan JP diubah belakangan)
+            const configJP = maxJP;
+            if (dayDoc && parseInt(dayDoc.jpCount) > 0) maxJP = parseInt(dayDoc.jpCount);
+            const jpNote = maxJP !== configJP
+                ? `<span class="inline-block mt-1 ml-1 px-2 py-0.5 rounded-full bg-sky-500/20 text-sky-300 text-[10px] font-bold" title="Pengaturan JP saat ini: ${configJP} JP">JP mengikuti data tersimpan</span>`
+                : '';
+
             // Simpan konteks lembar aktif (dipakai tombol Simpan; tidak lagi disisipkan ke onclick)
             window.currentSheet = { dateStr, className: selectedClass, maxJP, students };
 
@@ -1507,14 +1979,18 @@
             }
 
             let tableRows = '';
+            let unfilledCount = 0;
             students.forEach((std, idx) => {
                 let jpSelects = '';
                 for (let jp = 1; jp <= maxJP; jp++) {
-                    const currentStatus = existingAttMap.get(`${std.nisn}_${jp}`) || 'Hadir';
-                    const statusClass = window.getStudentStatusClass(currentStatus);
+                    const savedStatus = existingAttMap.get(`${std.nisn}_${jp}`);
+                    if (!savedStatus) unfilledCount++;
+                    const currentStatus = savedStatus || 'Hadir'; // bawaan tetap Hadir
+                    // Belum diisi: abu-abu (bukan hijau Hadir) sampai diubah/disimpan
+                    const statusClass = savedStatus ? window.getStudentStatusClass(currentStatus) : window.UNFILLED_CLASS;
                     jpSelects += `
                         <td class="p-2 text-center align-middle">
-                            <select id="att-select-${idx}-${jp}" onchange="window.updateStudentStatusStyle(this)" class="px-2.5 py-1.5 rounded-xl text-xs font-bold cursor-pointer appearance-none border-0 shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-400 transition-all text-center inline-block ${statusClass}">
+                            <select id="att-select-${idx}-${jp}" ${savedStatus ? '' : 'data-unfilled="1" title="Belum diisi (bawaan: Hadir)"'} onchange="window.updateStudentStatusStyle(this)" class="px-2.5 py-1.5 rounded-xl text-xs font-bold cursor-pointer appearance-none border-0 shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-400 transition-all text-center inline-block ${statusClass}">
                                 <option value="Hadir" ${currentStatus === 'Hadir' ? 'selected' : ''}>Hadir</option>
                                 <option value="Sakit" ${currentStatus === 'Sakit' ? 'selected' : ''}>Sakit</option>
                                 <option value="Izin" ${currentStatus === 'Izin' ? 'selected' : ''}>Izin</option>
@@ -1536,14 +2012,15 @@
             });
 
             container.innerHTML = `
-                <div class="bg-slate-900 text-white rounded-2xl p-5 sm:p-6 shadow-xl space-y-4">
-                    <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3">
-                        <div>
+                <div class="bg-slate-900 text-white rounded-2xl p-5 sm:p-6 shadow-xl space-y-4 overflow-hidden">
+                    <div class="flex flex-col xl:flex-row justify-between items-start xl:items-center gap-3">
+                        <div class="min-w-0">
                             <h3 class="text-xl sm:text-2xl font-black tracking-tight text-white">Kelas ${esc(selectedClass)}</h3>
                             <p class="text-xs font-semibold text-slate-300 mt-1">Hari: <strong class="text-sky-400">${dayName}</strong> | Total JP: <strong class="text-sky-400">${maxJP} JP</strong></p>
-                            ${savedInfo}
+                            ${savedInfo}${jpNote}
+                            ${unfilledCount ? `<p class="text-[11px] text-slate-300 mt-2"><span class="inline-block w-3 h-3 rounded bg-slate-300 align-middle mr-1"></span><b>Abu-abu</b> = belum diisi (${unfilledCount} kotak). Nilai bawaannya Hadir; tekan <b>Simpan Presensi</b> untuk menyimpan.</p>` : ''}
                         </div>
-                        <div class="flex items-center gap-2 w-full sm:w-auto">
+                        <div class="flex flex-wrap items-center gap-2 w-full xl:w-auto shrink-0">
                             <button type="button" onclick="window.setAllStudentAttendance('Hadir')" class="px-3.5 py-2 bg-emerald-500 hover:bg-emerald-600 text-white font-bold rounded-xl text-xs flex items-center shadow-lg shadow-emerald-500/20 active:scale-95 transition-all shrink-0">
                                 <i class="fa-solid fa-check-double mr-1.5"></i> Set Semua Hadir
                             </button>
@@ -1672,7 +2149,8 @@
                 if (!navigator.onLine) throw new Error("Perangkat offline.");
 
                 // Bila NISN / nama berubah, perbarui juga dokumen presensi yang memuat siswa ini
-                if (oldData && (oldData.nisn !== nisn || oldData.nama !== nama)) {
+                // Riwayat presensi hanya perlu ditulis ulang bila NISN berubah (nama selalu diambil dari data siswa)
+                if (oldData && oldData.nisn !== nisn) {
                     const classes = Array.from(new Set([oldKelas].concat(kelasLama).filter(Boolean)));
                     const docs = (await Promise.all(classes.map(k => window.attApi.byRange({ kelas: k })))).flat();
                     const changed = [];
@@ -1693,6 +2171,7 @@
 
                 window.dbStore.students = (window.dbStore.students || []).filter(s => s.studentId !== id);
                 window.dbStore.students.push(data);
+                await window.studentsChanged();
                 window.hideLoader();
                 window.closeModal('modal-add-siswa');
                 window.populateClassPickers();
@@ -1725,6 +2204,7 @@
                 try {
                     if (window.db && !window.IS_PREVIEW) await window.db.collection('students').doc(id).delete();
                     window.dbStore.students = window.dbStore.students.filter(s => s.studentId !== id);
+                    await window.studentsChanged();
                     window.hideLoader();
                     window.populateClassPickers();
                     window.renderSiswaTable();
@@ -1775,6 +2255,7 @@
                     await window.commitInChunks(newStudents.map(s => b => b.set(col.doc(s.studentId), s)));
                 }
                 window.dbStore.students = (window.dbStore.students || []).concat(newStudents);
+                await window.studentsChanged();
                 window.hideLoader();
                 window.closeModal('modal-bulk-siswa');
                 window.populateClassPickers();
@@ -1799,6 +2280,7 @@
                 try {
                     if (window.db && !window.IS_PREVIEW) await window.clearCollection('students');
                     window.dbStore.students = [];
+                    await window.studentsChanged();
                     window.hideLoader();
                     window.populateClassPickers();
                     window.renderSiswaTable();
@@ -1854,13 +2336,28 @@
             let list = window.dbStore.calendarEvents ? [...window.dbStore.calendarEvents] : [];
             list.sort((a, b) => String(a.tanggal).localeCompare(String(b.tanggal)));
             if (list.length === 0) { tbody.innerHTML = `<tr><td colspan="4" class="p-6 text-center text-slate-400 font-medium">Belum ada hari libur.</td></tr>`; return; }
-            tbody.innerHTML = list.map(ev => `<tr class="hover:bg-slate-50/80 transition-colors"><td class="p-3 font-mono font-bold text-slate-800">${window.esc(window.formatDateId(ev.tanggal))}</td><td class="p-3 font-bold text-slate-700">${window.esc(ev.namaKeterangan)}</td><td class="p-3 text-center"><span class="px-2.5 py-1 bg-rose-100 text-rose-800 rounded-lg font-bold text-xs">Libur / Tidak Efektif</span></td><td class="p-3 text-center"><button data-id="${window.esc(ev.eventId)}" onclick="deleteCalendar(this.dataset.id)" class="p-1.5 text-rose-600 hover:bg-rose-50 rounded-lg transition-colors"><i class="fa-solid fa-trash"></i></button></td></tr>`).join('');
+            tbody.innerHTML = list.map(ev => `<tr class="hover:bg-slate-50/80 transition-colors"><td class="p-3 font-bold text-slate-800">${window.esc(window.formatDateRangeId(ev.tanggal, window.calendarEnd(ev)))}${window.calendarEnd(ev) !== ev.tanggal ? `<span class="block text-[10px] font-semibold text-slate-400">${window.countDays(ev.tanggal, window.calendarEnd(ev))} hari</span>` : ''}</td><td class="p-3 font-bold text-slate-700">${window.esc(ev.namaKeterangan)}</td><td class="p-3 text-center"><span class="px-2.5 py-1 bg-rose-100 text-rose-800 rounded-lg font-bold text-xs">Libur / Tidak Efektif</span></td><td class="p-3 text-center"><button data-id="${window.esc(ev.eventId)}" onclick="deleteCalendar(this.dataset.id)" class="p-1.5 text-rose-600 hover:bg-rose-50 rounded-lg transition-colors"><i class="fa-solid fa-trash"></i></button></td></tr>`).join('');
         };
 
         window.openModalAddCalendar = function() {
             document.getElementById('add-calendar-date').value = '';
+            document.getElementById('add-calendar-date-end').value = '';
             document.getElementById('add-calendar-ket').value = '';
+            window.updateCalendarRangeInfo();
             document.getElementById('modal-add-calendar').classList.remove('hidden');
+        };
+
+        window.updateCalendarRangeInfo = function() {
+            const st = document.getElementById('add-calendar-date').value;
+            const en = document.getElementById('add-calendar-date-end').value || st;
+            const info = document.getElementById('add-calendar-range-info');
+            if (!info) return;
+            if (!st) { info.className = 'text-[11px] text-slate-500 -mt-1'; info.textContent = 'Untuk libur satu hari, isi tanggal yang sama (atau kosongkan "Sampai Tanggal").'; return; }
+            if (en < st) { info.className = 'text-[11px] text-rose-600 font-semibold -mt-1'; info.textContent = '"Sampai Tanggal" tidak boleh sebelum "Dari Tanggal".'; return; }
+            const n = window.countDays(st, en);
+            const ef = window.listEffectiveDays(st, en).length;
+            info.className = 'text-[11px] text-blue-700 font-semibold -mt-1';
+            info.textContent = `${n} hari kalender` + (n > 1 ? ` (${window.formatDateRangeId(st, en)})` : '') + ` · ${ef} hari sekolah yang saat ini masih efektif akan diliburkan.`;
         };
 
         window.submitAddCalendar = async function(e) {
@@ -1869,16 +2366,28 @@
             window.isSavingData = true;
             window.showLoader('Menyimpan Hari Libur...');
             const tgl = document.getElementById('add-calendar-date').value;
-            const id = 'CAL_' + tgl.replace(/-/g, '');
-            const data = { eventId: id, tanggal: tgl, namaKeterangan: document.getElementById('add-calendar-ket').value.trim(), isEfektif: false };
+            const tglEnd = document.getElementById('add-calendar-date-end').value || tgl;
+            if (!tgl || tglEnd < tgl) {
+                window.hideLoader(); window.isSavingData = false;
+                alert('Rentang tanggal tidak valid: "Sampai Tanggal" tidak boleh sebelum "Dari Tanggal".');
+                return;
+            }
+            if (window.countDays(tgl, tglEnd) > 366) {
+                window.hideLoader(); window.isSavingData = false;
+                alert('Rentang libur maksimal 366 hari.');
+                return;
+            }
+            const id = 'CAL_' + tgl.replace(/-/g, '') + (tglEnd !== tgl ? '_' + tglEnd.replace(/-/g, '') : '');
+            const data = { eventId: id, tanggal: tgl, tanggalSelesai: tglEnd, namaKeterangan: document.getElementById('add-calendar-ket').value.trim(), isEfektif: false };
             try {
+                // 1 dokumen untuk seluruh rentang (hemat kuota Firebase)
                 if (window.db && !window.IS_PREVIEW) await window.db.collection('calendarEvents').doc(id).set(data);
-                window.dbStore.calendarEvents = (window.dbStore.calendarEvents || []).filter(c => c.eventId !== id && c.tanggal !== tgl);
+                window.dbStore.calendarEvents = (window.dbStore.calendarEvents || []).filter(c => c.eventId !== id);
                 window.dbStore.calendarEvents.push(data);
                 window.hideLoader();
                 window.closeModal('modal-add-calendar');
                 window.renderCalendarTable();
-                window.showSuccessModal("Berhasil", "Tanggal libur tersimpan.");
+                window.showSuccessModal("Berhasil", tglEnd !== tgl ? `Hari libur ${window.formatDateRangeId(tgl, tglEnd)} (${window.countDays(tgl, tglEnd)} hari) tersimpan.` : "Tanggal libur tersimpan.");
             } catch (err) {
                 window.hideLoader();
                 alert("Gagal menyimpan: " + err.message);
@@ -1934,6 +2443,7 @@
             if (!tbody) return;
 
             const isSiswa = window.currentUser && window.currentUser.role === 'siswa';
+            if (isSiswa) await window.refreshStudentData();
             const filterClassContainer = document.getElementById('container-filter-kelas');
             const titleEl = document.getElementById('rekap-siswa-title');
             const subtitleEl = document.getElementById('rekap-header-subtitle');
@@ -1967,24 +2477,35 @@
             let students = window.dbStore.students || [];
             if (isSiswa && window.currentUser.data) { students = students.filter(s => s.nisn === window.currentUser.data.nisn); } else if (filterClass) { students = students.filter(s => String(s.kelas || '').trim() === filterClass); }
 
-            if (students.length === 0) { tbody.innerHTML = `<tr><td colspan="12" class="p-6 text-center text-slate-400 font-medium">Data rekap presensi tidak ditemukan.</td></tr>`; return; }
+            if (students.length === 0) { tbody.innerHTML = `<tr><td colspan="13" class="p-6 text-center text-slate-400 font-medium">Data rekap presensi tidak ditemukan.</td></tr>`; return; }
             students = students.slice().sort((x, y) => String(x.kelas).localeCompare(String(y.kelas), 'id') || String(x.nama).localeCompare(String(y.nama), 'id'));
 
+            const perHari = (document.getElementById('rekap-filter-satuan')?.value || 'hari') === 'hari';
+            const thTotal = document.getElementById('rekap-th-total');
+            if (thTotal) thTotal.textContent = perHari ? 'Total Hari' : 'Total JP';
+            const noteEl = document.getElementById('rekap-satuan-note');
+            if (noteEl) noteEl.innerHTML = perHari
+                ? '<i class="fa-solid fa-circle-info mr-1"></i>Total = jumlah <b>hari efektif</b> pada periode (hari yang JP-nya &gt; 0 di Pengaturan JP, dikurangi hari libur di menu Hari Efektif). Status satu hari = status yang paling banyak JP-nya (jika sama banyak: Alpa &gt; Sakit &gt; Izin &gt; Hadir). <b>Hari tidak penuh</b> = siswa tidak hadir hanya di sebagian JP. <b>Belum Diisi</b> = hari efektif yang presensinya belum diinput.'
+                : '<i class="fa-solid fa-circle-info mr-1"></i>Total = jumlah <b>JP terjadwal</b> pada hari efektif sesuai Pengaturan JP (mis. Senin–Kamis 10 JP, Jumat 8 JP), dikurangi hari libur di menu Hari Efektif. <b>Belum Diisi</b> = JP terjadwal yang presensinya belum diinput.';
+
             const token = ++window._rekapToken;
-            const counts = new Map(); // nisn -> {Hadir, Izin, Sakit, Alpa}
-            const add = (nisn, st) => {
-                if (!window.STATUSES.includes(st)) return;
-                let c = counts.get(nisn);
-                if (!c) { c = { Hadir: 0, Izin: 0, Sakit: 0, Alpa: 0 }; counts.set(nisn, c); }
-                c[st]++;
+            const byStudent = new Map(); // nisn -> Map(date -> [status per JP])
+            let firstDate = '';
+            const add = (nisn, date, statuses) => {
+                if (!date || !Array.isArray(statuses)) return;
+                let m = byStudent.get(nisn);
+                if (!m) { m = new Map(); byStudent.set(nisn, m); }
+                const prev = m.get(date);
+                if (!prev || statuses.length > prev.length) m.set(date, statuses);
+                if (!firstDate || date < firstDate) firstDate = date;
             };
             const inRange = d => (!startDate || d >= startDate) && (!endDate || d <= endDate);
 
             if (isSiswa) {
                 const nisn = window.currentUser.data.nisn;
-                (window.dbStore.myAttendance || []).filter(r => inRange(r.date)).forEach(r => (r.s || []).forEach(st => add(nisn, st)));
+                (window.dbStore.myAttendance || []).filter(r => inRange(r.date)).forEach(r => add(nisn, r.date, r.s));
             } else {
-                tbody.innerHTML = `<tr><td colspan="12" class="p-6 text-center text-slate-400 font-medium"><i class="fa-solid fa-spinner fa-spin mr-2"></i>Memuat data rekap...</td></tr>`;
+                tbody.innerHTML = `<tr><td colspan="13" class="p-6 text-center text-slate-400 font-medium"><i class="fa-solid fa-spinner fa-spin mr-2"></i>Memuat data rekap...</td></tr>`;
                 let docs = [];
                 try {
                     if (filterClass) {
@@ -1996,7 +2517,7 @@
                         docs = await window.attApi.byRange({ start: startDate, end: endDate });
                     }
                 } catch (err) {
-                    if (token === window._rekapToken) tbody.innerHTML = `<tr><td colspan="12" class="p-6 text-center text-rose-500 font-medium">Gagal memuat data rekap: ${window.esc(err.message)}</td></tr>`;
+                    if (token === window._rekapToken) tbody.innerHTML = `<tr><td colspan="13" class="p-6 text-center text-rose-500 font-medium">Gagal memuat data rekap: ${window.esc(err.message)}</td></tr>`;
                     return;
                 }
                 if (token !== window._rekapToken) return; // filter sudah berubah
@@ -2006,18 +2527,125 @@
                     if (!d || seen.has(d.id)) return;
                     seen.add(d.id);
                     Object.entries(d.records || {}).forEach(([n, r]) => {
-                        if (nisnSet.has(n)) (r && Array.isArray(r.s) ? r.s : []).forEach(st => add(n, st));
+                        if (nisnSet.has(n) && r) add(n, d.date, r.s);
                     });
                 });
             }
 
+            // Periode dihitung: tanggal awal filter (atau data pertama) s/d tanggal akhir filter, maks. hari ini
+            const today = window.todayLocal();
+            const periodStart = startDate || firstDate || today;
+            const periodEnd = (endDate && endDate < today) ? endDate : today;
+            const effDays = window.listEffectiveDays(periodStart, periodEnd);
+            window._rekapDetail = { byStudent, effDays, periodStart, periodEnd, perHari };
+
             tbody.innerHTML = students.map(std => {
-                const c = counts.get(std.nisn) || { Hadir: 0, Izin: 0, Sakit: 0, Alpa: 0 };
+                const c = { Hadir: 0, Izin: 0, Sakit: 0, Alpa: 0, kosong: 0, partial: 0 };
+                let total = 0;
+                const m = byStudent.get(std.nisn) || new Map();
+                effDays.forEach(ed => {
+                    // hanya JP sesuai Pengaturan JP hari itu yang dihitung
+                    const list = (m.get(ed.date) || []).slice(0, ed.jp).filter(st => window.STATUSES.includes(st));
+                    if (perHari) {
+                        total++;
+                        if (!list.length) { c.kosong++; return; }
+                        c[window.dayStatusOf(list)]++;
+                        const absent = list.filter(st => st !== 'Hadir').length;
+                        if (absent > 0 && absent < list.length) c.partial++;
+                    } else {
+                        total += ed.jp;
+                        list.forEach(st => c[st]++);
+                        c.kosong += ed.jp - list.length;
+                    }
+                });
                 const h = c.Hadir, i = c.Izin, s = c.Sakit, a = c.Alpa;
-                const total = h + i + s + a;
                 const pctH = total > 0 ? Math.round((h / total) * 100) : 0; const pctI = total > 0 ? Math.round((i / total) * 100) : 0; const pctS = total > 0 ? Math.round((s / total) * 100) : 0; const pctA = total > 0 ? Math.round((a / total) * 100) : 0;
-                return `<tr class="hover:bg-slate-50/80 transition-colors"><td class="p-2.5 font-mono font-bold text-slate-700">${window.esc(std.nisn)}</td><td class="p-2.5 font-bold text-slate-800">${window.esc(std.nama)}</td><td class="p-2.5 font-semibold text-slate-600">${window.esc(std.kelas)}</td><td class="p-2.5 text-center font-bold text-slate-800">${total}</td><td class="p-2.5 text-center font-bold text-emerald-600">${h}</td><td class="p-2.5 text-center font-bold text-amber-600">${i}</td><td class="p-2.5 text-center font-bold text-sky-600">${s}</td><td class="p-2.5 text-center font-bold text-rose-600">${a}</td><td class="p-2.5 text-center font-bold text-emerald-700">${pctH}%</td><td class="p-2.5 text-center font-bold text-amber-700">${pctI}%</td><td class="p-2.5 text-center font-bold text-sky-700">${pctS}%</td><td class="p-2.5 text-center font-bold text-rose-700">${pctA}%</td></tr>`;
+                return `<tr class="hover:bg-slate-50/80 transition-colors"><td class="p-2.5 font-mono font-bold text-slate-700">${window.esc(std.nisn)}</td><td class="p-2.5 font-bold text-slate-800"><button type="button" data-nisn="${window.esc(std.nisn)}" onclick="window.openRekapDetail(this.dataset.nisn)" title="Lihat rincian kehadiran" class="text-left font-bold text-blue-700 hover:underline">${window.esc(std.nama)}</button></td><td class="p-2.5 font-semibold text-slate-600">${window.esc(std.kelas)}</td><td class="p-2.5 text-center font-bold text-slate-800">${total}${perHari && c.partial ? `<span class="block text-[9px] font-semibold text-slate-400">(${c.partial} hari tidak penuh)</span>` : ''}</td><td class="p-2.5 text-center font-bold text-emerald-600">${h}</td><td class="p-2.5 text-center font-bold text-amber-600">${i}</td><td class="p-2.5 text-center font-bold text-sky-600">${s}</td><td class="p-2.5 text-center font-bold text-rose-600">${a}</td><td class="p-2.5 text-center font-bold ${c.kosong ? 'text-slate-500' : 'text-slate-300'}">${c.kosong}</td><td class="p-2.5 text-center font-bold text-emerald-700">${pctH}%</td><td class="p-2.5 text-center font-bold text-amber-700">${pctI}%</td><td class="p-2.5 text-center font-bold text-sky-700">${pctS}%</td><td class="p-2.5 text-center font-bold text-rose-700">${pctA}%</td></tr>`;
             }).join('');
+            const myPanel = document.getElementById('my-detail-panel');
+            if (myPanel) {
+                myPanel.classList.toggle('hidden', !isSiswa);
+                if (isSiswa) {
+                    window.renderRekapDetail(window.currentUser.data.nisn, 'my-detail');
+                    const upd = document.getElementById('my-detail-updated');
+                    if (upd && window._myAttLoadedAt) upd.textContent = 'Data diambil dari server pukul ' + new Date(window._myAttLoadedAt).toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' }) + '. Data otomatis diperbarui setiap membuka halaman ini (paling cepat tiap 2 menit).';
+                }
+            }
+        };
+
+        // ===== Rincian kehadiran satu siswa (klik nama di tabel rekap) =====
+        window._rekapDetailFilter = { 'rekap-detail': 'absen', 'my-detail': 'absen' };
+        window.setRekapDetailFilter = function(f, prefix = 'rekap-detail') {
+            window._rekapDetailFilter[prefix] = f;
+            if (prefix === 'my-detail') window.renderRekapDetail(window.currentUser?.data?.nisn, 'my-detail');
+            else window.renderRekapDetail(window._rekapDetailNisn, prefix);
+        };
+        window.openRekapDetail = function(nisn) {
+            window._rekapDetailNisn = nisn;
+            window._rekapDetailFilter['rekap-detail'] = 'absen';
+            window.renderRekapDetail(nisn, 'rekap-detail');
+            document.getElementById('modal-rekap-detail').classList.remove('hidden');
+        };
+        window.renderRekapDetail = function(nisn, prefix = 'rekap-detail') {
+            const ctx = window._rekapDetail;
+            if (!ctx || !nisn) return;
+            const esc = window.esc;
+            const std = (window.dbStore.students || []).find(st => st.nisn === nisn) || (window.currentUser?.data?.nisn === nisn ? window.currentUser.data : { nisn, nama: nisn, kelas: '' });
+            const m = ctx.byStudent.get(nisn) || new Map();
+            const color = { Hadir: 'bg-emerald-500', Izin: 'bg-amber-400', Sakit: 'bg-sky-500', Alpa: 'bg-rose-500' };
+            const badge = { Hadir: 'bg-emerald-100 text-emerald-800', Izin: 'bg-amber-100 text-amber-800', Sakit: 'bg-sky-100 text-sky-800', Alpa: 'bg-rose-100 text-rose-800', Kosong: 'bg-slate-100 text-slate-500' };
+            const totH = { Hadir: 0, Izin: 0, Sakit: 0, Alpa: 0, Kosong: 0 }; // per hari
+            const totJ = { Hadir: 0, Izin: 0, Sakit: 0, Alpa: 0, Kosong: 0 }; // per JP
+            let partialDays = 0;
+            const days = ctx.effDays.map(ed => {
+                const raw = (m.get(ed.date) || []).slice(0, ed.jp);
+                const jps = Array.from({ length: ed.jp }, (_, k) => window.STATUSES.includes(raw[k]) ? raw[k] : null);
+                const filled = jps.filter(Boolean);
+                const status = filled.length ? window.dayStatusOf(filled) : 'Kosong';
+                const absent = filled.filter(st => st !== 'Hadir').length;
+                totH[status]++;
+                if (absent > 0 && absent < filled.length) partialDays++;
+                filled.forEach(st => totJ[st]++); totJ.Kosong += ed.jp - filled.length;
+                // ringkas: "JP 1–5 Hadir · JP 6–10 Sakit"
+                const parts = []; let k = 0;
+                while (k < jps.length) { let e = k; while (e + 1 < jps.length && jps[e + 1] === jps[k]) e++; parts.push(`JP ${k + 1}${e > k ? '–' + (e + 1) : ''} ${jps[k] || 'belum diisi'}`); k = e + 1; }
+                return { ...ed, jps, status, partial: absent > 0 && absent < filled.length, notFull: absent > 0, text: parts.join(' · ') };
+            });
+            const tot = totH;
+            document.getElementById(prefix + '-name').textContent = std.nama;
+            document.getElementById(prefix + '-sub').textContent = `NISN ${std.nisn}${std.kelas ? ' · ' + std.kelas : ''} · ${window.formatDateId(ctx.periodStart)} s/d ${window.formatDateId(ctx.periodEnd)} · ${ctx.effDays.length} hari efektif`;
+            const labels = [['Hadir', 'Hadir'], ['Izin', 'Izin'], ['Sakit', 'Sakit'], ['Alpa', 'Alpa'], ['Kosong', 'Belum diisi']];
+            const jpTotal = ctx.effDays.reduce((a, e) => a + e.jp, 0);
+            const row = (title, t, unit, note) => `<div class="col-span-5 flex items-baseline justify-between mt-1 first:mt-0"><p class="text-[11px] font-extrabold text-slate-700">${title}</p><p class="text-[10px] text-slate-400 font-semibold">${note}</p></div>` +
+                labels.map(([k, label]) => `<div class="rounded-xl p-2 text-center ${badge[k]}"><p class="text-base font-black leading-none tabular-nums">${t[k]}</p><p class="text-[9px] font-bold mt-1">${label}</p></div>`).join('');
+            document.getElementById(prefix + '-summary').innerHTML =
+                row('Per Hari', totH, 'hari', `${ctx.effDays.length} hari efektif${partialDays ? ` · ${partialDays} hari tidak penuh` : ''}`) +
+                row('Per Jam Pelajaran (JP)', totJ, 'JP', `${jpTotal} JP terjadwal`);
+            const f = window._rekapDetailFilter[prefix] || 'absen';
+            const on = 'bg-blue-600 text-white', off = 'bg-slate-100 text-slate-600 hover:bg-slate-200';
+            document.getElementById(prefix + '-tab-absen').className = `flex-1 py-1.5 rounded-lg text-[11px] font-bold ${f === 'absen' ? on : off}`;
+            document.getElementById(prefix + '-tab-semua').className = `flex-1 py-1.5 rounded-lg text-[11px] font-bold ${f === 'semua' ? on : off}`;
+            const shown = (f === 'absen' ? days.filter(d => d.notFull) : days).slice().reverse();
+            const box = document.getElementById(prefix + '-list');
+            box.innerHTML = shown.length === 0
+                ? `<p class="text-xs text-emerald-600 font-semibold text-center py-6"><i class="fa-solid fa-circle-check mr-1"></i>${!ctx.effDays.length ? 'Tidak ada hari efektif pada periode ini.' : tot.Kosong ? 'Tidak ada catatan Izin, Sakit, atau Alpa pada periode ini. (Sebagian hari belum diisi guru, lihat tab Semua Hari Efektif.)' : 'Hadir penuh di semua hari efektif pada periode ini.'}</p>`
+                : shown.map(d => `
+                    <div class="p-3 rounded-xl border border-slate-100 bg-slate-50/60">
+                        <div class="flex items-center justify-between gap-2">
+                            <p class="text-xs font-extrabold text-slate-800">${esc(d.dayName)}, ${esc(window.formatDateId(d.date))}</p>
+                            <span class="px-2 py-0.5 rounded-md text-[10px] font-bold ${badge[d.status]}">${d.status === 'Kosong' ? 'Belum diisi' : d.status}${d.partial ? ' · tidak penuh' : ''}</span>
+                        </div>
+                        <div class="flex gap-0.5 mt-2">${d.jps.map((st, i) => `<div title="JP ${i + 1}: ${st || 'belum diisi'}" class="flex-1 h-5 rounded ${st ? color[st] : 'bg-slate-200'} text-[9px] font-bold text-white flex items-center justify-center">${i + 1}</div>`).join('')}</div>
+                        <p class="text-[10px] text-slate-500 font-semibold mt-1.5">${esc(d.text)}</p>
+                    </div>`).join('');
+        };
+
+        // Status satu hari dari daftar status per JP: terbanyak; seri -> Alpa > Sakit > Izin > Hadir
+        window.dayStatusOf = function(list) {
+            const n = { Hadir: 0, Izin: 0, Sakit: 0, Alpa: 0 };
+            list.forEach(st => { if (st in n) n[st]++; });
+            // urutan = prioritas saat seri; '>' (bukan '>=') menjaga status yang lebih awal
+            return ['Alpa', 'Sakit', 'Izin', 'Hadir'].reduce((best, st) => n[st] > n[best] ? st : best, 'Alpa');
         };
 
         window.formatDateId = function(dateStr) {
@@ -2134,11 +2762,14 @@
         };
 
         window.triggerPrintPDF = function() {
+            const tb = document.getElementById('rekap-table-body');
+            if (tb && tb.querySelector('.fa-spinner')) { alert('Data rekap masih dimuat. Tunggu sebentar lalu coba cetak lagi.'); return; }
             const isSiswa = window.currentUser && window.currentUser.role === 'siswa';
             const reportTitle = isSiswa ? "LAPORAN KEHADIRAN SISWA PRIBADI" : "LAPORAN REKAPITULASI PRESENSI SISWA";
-            const tableHeader = `<thead><tr style="background-color: #f1f5f9; text-align: center; font-weight: 800;"><th style="border: 1px solid #000; padding: 6px;">NISN</th><th style="border: 1px solid #000; padding: 6px;">NAMA SISWA</th><th style="border: 1px solid #000; padding: 6px;">KELAS</th><th style="border: 1px solid #000; padding: 6px;">TOTAL JP</th><th style="border: 1px solid #000; padding: 6px;">HADIR</th><th style="border: 1px solid #000; padding: 6px;">IZIN</th><th style="border: 1px solid #000; padding: 6px;">SAKIT</th><th style="border: 1px solid #000; padding: 6px;">ALPA</th><th style="border: 1px solid #000; padding: 6px;">% H</th><th style="border: 1px solid #000; padding: 6px;">% I</th><th style="border: 1px solid #000; padding: 6px;">% S</th><th style="border: 1px solid #000; padding: 6px;">% A</th></tr></thead>`;
+            const tableHeader = `<thead><tr style="background-color: #f1f5f9; text-align: center; font-weight: 800;"><th style="border: 1px solid #000; padding: 6px;">NISN</th><th style="border: 1px solid #000; padding: 6px;">NAMA SISWA</th><th style="border: 1px solid #000; padding: 6px;">KELAS</th><th style="border: 1px solid #000; padding: 6px;">${(document.getElementById('rekap-filter-satuan')?.value || 'hari') === 'hari' ? 'TOTAL HARI' : 'TOTAL JP'}</th><th style="border: 1px solid #000; padding: 6px;">HADIR</th><th style="border: 1px solid #000; padding: 6px;">IZIN</th><th style="border: 1px solid #000; padding: 6px;">SAKIT</th><th style="border: 1px solid #000; padding: 6px;">ALPA</th><th style="border: 1px solid #000; padding: 6px;">BELUM DIISI</th><th style="border: 1px solid #000; padding: 6px;">% H</th><th style="border: 1px solid #000; padding: 6px;">% I</th><th style="border: 1px solid #000; padding: 6px;">% S</th><th style="border: 1px solid #000; padding: 6px;">% A</th></tr></thead>`;
             const tbodyHtml = document.getElementById('rekap-table-body')?.innerHTML || '';
-            const periodText = window.getPeriodText('rekap-filter-date-start', 'rekap-filter-date-end');
+            const satuanText = (document.getElementById('rekap-filter-satuan')?.value || 'hari') === 'hari' ? ' (dihitung per hari)' : ' (dihitung per jam pelajaran)';
+            const periodText = window.getPeriodText('rekap-filter-date-start', 'rekap-filter-date-end') + satuanText;
             window.openPrintWindow(reportTitle, tableHeader + `<tbody>${tbodyHtml}</tbody>`, periodText);
         };
 
@@ -2246,6 +2877,7 @@
                 })).filter(s => s.nisn),
                 calendarEvents: arr(raw.calendarEvents).filter(c => c.tanggal).map(c => ({
                     eventId: String(c.eventId || ('CAL_' + String(c.tanggal).replace(/-/g, ''))), tanggal: String(c.tanggal),
+                    tanggalSelesai: (c.tanggalSelesai && String(c.tanggalSelesai) >= String(c.tanggal)) ? String(c.tanggalSelesai) : String(c.tanggal),
                     namaKeterangan: String(c.namaKeterangan || ''), isEfektif: false
                 })),
                 settings: obj(raw.settings) || JSON.parse(JSON.stringify(window.defaultDatabase.settings)),
@@ -2256,17 +2888,7 @@
             // Presensi: format lama (attendance) dikonversi, format baru (attendanceDays) divalidasi
             const dayMap = new Map();
             window.groupLegacyAttendance(arr(raw.attendance)).forEach(d => dayMap.set(d.id, d));
-            arr(raw.attendanceDays).forEach(d => {
-                if (!/^\d{4}-\d{2}-\d{2}$/.test(String(d.date || '')) || !d.kelas || !obj(d.records)) return;
-                const recs = {};
-                Object.entries(d.records).forEach(([n, r]) => {
-                    if (!r || !Array.isArray(r.s)) return;
-                    recs[String(n)] = { nama: String(r.nama || ''), s: r.s.map(st => window.STATUSES.includes(st) ? st : null) };
-                });
-                const nd = window.buildDayDoc(String(d.date), d.kelas, d.jpCount, recs);
-                if (d.updatedAt) nd.updatedAt = String(d.updatedAt);
-                dayMap.set(nd.id, nd);
-            });
+            arr(raw.attendanceDays).forEach(d => { const nd = window.normalizeDayDoc(d); if (nd) dayMap.set(nd.id, nd); });
             out.attendanceDays = Array.from(dayMap.values());
             // Pastikan studentId unik
             const seen = new Set();
@@ -2313,6 +2935,7 @@
                         ? await window.mergeBackupData(imported)
                         : await window.replaceWithBackupData(imported);
                     window._pendingRestore = null;
+                    await window.studentsChanged();
                     const fileInput = document.getElementById('input-import-backup');
                     if (fileInput) fileInput.value = '';
                     window.populateClassPickers();
@@ -2378,14 +3001,15 @@
 
             // Hari libur
             const curCal = window.dbStore.calendarEvents || [];
-            const calDates = new Set(curCal.map(c => c.tanggal));
+            const calKey = c => c.tanggal + '|' + window.calendarEnd(c);
+            const calDates = new Set(curCal.map(calKey));
             const calIds = new Set(curCal.map(c => c.eventId));
             const newCal = [];
             imported.calendarEvents.forEach(c => {
-                if (calDates.has(c.tanggal)) return;
+                if (calDates.has(calKey(c))) return;
                 const ev = Object.assign({}, c);
                 if (calIds.has(ev.eventId)) ev.eventId = 'CAL_' + ev.tanggal.replace(/-/g, '') + '_' + Date.now().toString(36);
-                calDates.add(ev.tanggal);
+                calDates.add(calKey(ev));
                 calIds.add(ev.eventId);
                 newCal.push(ev);
             });
@@ -2429,32 +3053,54 @@
             return lines.join(' ');
         };
 
-        // Pindahkan data presensi format lama (koleksi 'attendance') ke format baru
+        // Ubah dokumen harian format v2 ('attendanceDays') menjadi dokumen harian yang tervalidasi
+        window.normalizeDayDoc = function(d) {
+            if (!d || !/^\d{4}-\d{2}-\d{2}$/.test(String(d.date || '')) || !d.kelas || !d.records || typeof d.records !== 'object') return null;
+            const recs = {};
+            Object.entries(d.records).forEach(([n, r]) => {
+                if (!r || !Array.isArray(r.s)) return;
+                recs[String(n)] = { nama: String(r.nama || ''), s: r.s.map(st => window.STATUSES.includes(st) ? st : null) };
+            });
+            const nd = window.buildDayDoc(String(d.date), d.kelas, d.jpCount, recs);
+            if (d.updatedAt) nd.updatedAt = String(d.updatedAt);
+            return nd;
+        };
+
+        // Pindahkan data presensi format lama ('attendance' & 'attendanceDays') ke format bulanan
         window.migrateLegacyAttendance = function() {
             if (!window.attApi.isRemote()) return;
             window.showConfirmModal("Migrasi Data Presensi",
-                "Data presensi format lama akan dipindahkan ke format baru, lalu dihapus dari koleksi lama. Disarankan Download Backup terlebih dahulu. Lanjutkan?",
+                "Data presensi format lama akan dipindahkan ke format baru (1 dokumen per kelas per bulan), lalu dihapus dari koleksi lama. Disarankan Download Backup terlebih dahulu. Lanjutkan?",
                 async () => {
                     if (window.isSavingData) return;
                     window.isSavingData = true;
                     window.showLoader('Membaca data presensi lama...');
                     try {
-                        const snap = await window.db.collection(window.LEGACY_ATT_COL).get();
-                        const grouped = window.groupLegacyAttendance(snap.docs.map(d => d.data()));
-                        // Jangan menimpa dokumen format baru yang sudah diisi setelah aplikasi diperbarui
+                        const [snapV1, snapV2] = await Promise.all([
+                            window.db.collection(window.LEGACY_ATT_COL).get(),
+                            window.db.collection(window.DAY_COL_V2).get()
+                        ]);
+                        // Gabungkan: format v2 (per hari) didahulukan atas format v1 (per JP)
+                        const byId = new Map();
+                        window.groupLegacyAttendance(snapV1.docs.map(d => d.data())).forEach(d => byId.set(d.id, d));
+                        snapV2.docs.forEach(doc => { const nd = window.normalizeDayDoc(doc.data()); if (nd) byId.set(nd.id, nd); });
+                        const grouped = Array.from(byId.values());
+
+                        // Jangan menimpa data format baru yang sudah diisi setelah aplikasi diperbarui
                         window.showLoader('Memeriksa data format baru...');
                         const existingIds = new Set((await window.attApi.all()).map(d => d.id));
                         const toWrite = grouped.filter(d => !existingIds.has(d.id));
-                        window.showLoader(`Menulis ${toWrite.length} dokumen presensi harian...`);
+                        window.showLoader(`Menulis ${toWrite.length} data presensi harian...`);
                         await window.attApi.saveMany(toWrite);
+
                         window.showLoader('Menghapus data format lama...');
-                        await window.commitInChunks(snap.docs.map(doc => b => b.delete(doc.ref)));
+                        await window.commitInChunks(snapV1.docs.concat(snapV2.docs).map(doc => b => b.delete(doc.ref)));
                         window.hasLegacyAttendance = false;
                         window.updateLegacyMigrationCard();
                         window.hideLoader();
                         const skipped = grouped.length - toWrite.length;
                         window.showSuccessModal("Migrasi Selesai",
-                            `${snap.size} baris data lama dipindahkan menjadi ${toWrite.length} dokumen presensi harian.` +
+                            `${snapV1.size + snapV2.size} dokumen lama dipindahkan menjadi ${toWrite.length} data presensi harian (kelas/tanggal).` +
                             (skipped ? ` ${skipped} kelas/tanggal dilewati karena sudah diisi dengan format baru.` : ''));
                     } catch (err) {
                         window.hideLoader();
@@ -2500,6 +3146,7 @@
                         settings: JSON.parse(JSON.stringify(window.defaultDatabase.settings)),
                         jpConfig: JSON.parse(JSON.stringify(window.defaultDatabase.jpConfig))
                     };
+                    await window.studentsChanged();
                     window.populateClassPickers();
                     window.hideLoader();
                     window.showSuccessModal("Berhasil", "Seluruh data telah dihapus secara permanen.");
